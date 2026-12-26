@@ -3334,10 +3334,10 @@ let zkG='';
 function zoekT(g){if(g===zkG)return;zkG=g;$('zkh').replaceWith(Object.assign(g?zoekVeld(`Zoek in de uitleg van ${SPN[g][0].toLowerCase()}`,()=>[['Uitleg',UIT[g]],['Spiekbrief',SPK[g]()]],i=>{if(!breed()){T.tab=i?'spiek':'uitleg';teken();return $('uit')}return $(i?'spk2':'uit')}):document.createElement('div'),{id:'zkh'}))}
 function teken(boven){const g=T.g,tab=T.tab,start=tab==='start',tel=tab==='punten'||tab==='avond',naast=!start&&!tel&&breed();
  $('titel').textContent=start?'Aan tafel':tel?'Punten tellen':'Uitleg';$('wissel').hidden=start;$('wissel').dataset.v=tel?'uitleg':'punten';$('wissel').textContent=tel?'Uitleg':'Punten tellen';
- $('keuze').hidden=start;$('tabs').hidden=start||naast;$('tabs').className=tel?'tabs met':'tabs';$('twee').className=naast?'twee naast':'twee';$('uit').className=tab==='avond'?'smal':'';
+ $('tabs').hidden=start||naast;$('tabs').className=tel?'tabs met':'tabs';$('twee').className=naast?'twee naast':'twee';$('uit').className=tab==='avond'?'smal':'';
  vorm($('keuze'),Object.entries(SPN).map(([k,[n,c,t]])=>`<button data-a="spel" data-v="${k}" aria-pressed="${k===g}" style="--g:${c};--gt:${t}">${n}</button>`).join(''));
  vorm($('tabs'),(tel?[['punten','Punten'],['avond','Avond']]:[['uitleg','Uitleg'],['spiek','Spiekbrief']]).map(([k,n])=>`<button data-a="tab" data-v="${k}" aria-pressed="${k===tab}">${n}</button>`).join('')+(tel?'<button class="los" data-a="spkop">Spiekbrief</button>':''));
- vorm($('uit'),start?`<div class="start"><button data-a="tab" data-v="punten"><b>Punten tellen</b>Namen invullen, rondes noteren en de hele avond bijhouden.</button><button data-a="tab" data-v="uitleg"><b>Uitleg</b>De spelregels en de spiekbrief van elk spel.</button></div>`:naast||tab==='uitleg'?UIT[g]:tab==='spiek'?SPK[g]():tab==='avond'?avond():'');vorm($('spk2'),naast?SPK[g]():'');
+ vorm($('uit'),start?`<div class="start"><button data-a="tab" data-v="punten"><b>Punten tellen</b>${SPN[g][0]}: namen invullen, rondes noteren en de hele avond bijhouden.</button><button data-a="tab" data-v="uitleg"><b>Uitleg</b>${SPN[g][0]}: de spelregels en de spiekbrief.</button></div>`:naast||tab==='uitleg'?UIT[g]:tab==='spiek'?SPK[g]():tab==='avond'?avond():'');vorm($('spk2'),naast?SPK[g]():'');
  $('uit').hidden=tab==='punten';$('spk2').hidden=!naast;zoekT(start||tel?'':g);$('pun').hidden=tab!=='punten';if(tab==='punten')punten();
  try{env.ls.setItem(KEY,JSON.stringify({T,f}))}catch(e){}
  if(boven){const s=document.querySelector('.spel');if(s)s.scrollTop=0}}
