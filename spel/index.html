@@ -64,6 +64,24 @@ html,body{height:100%;margin:0}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="tegels"></defs></svg>
 <div id="speel"><div id="houder"></div></div>
+<style id="vast-zij">
+/* iPad liggend: stand en coach klappen in en uit. Dicht krijgt de tafel de volle breedte; het laatste oordeel staat dan op de knop */
+[data-zij],.zs{display:none}
+@container spel (min-aspect-ratio:11/10){
+.pad:not(.desk) [data-zij]{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.pad.zijdicht:not(.desk) #app{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "t" "b" "c"}
+.pad.zijdicht:not(.desk) .wrap{grid-template-columns:minmax(0,1fr)}
+.pad.zijdicht:not(.desk) #side,.pad.zijdicht:not(.desk) .wrap>.side{display:none}
+.pad.zijdicht:not(.desk) .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px}.pad.zijdicht:not(.desk) .hright{grid-area:2/1/3/3}
+.pad.zijdicht:not(.desk) .zs{grid-area:1/2;display:flex;align-items:center;height:78px;padding:0 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px;line-height:1.4}
+.pad.zijdicht:not(.desk) #ring:has(.rvw){max-width:1160px}
+.zs:empty{visibility:hidden}.pad:not(.zijdicht) #side,.pad:not(.zijdicht) .wrap>.side{animation:zij .22s ease-out}}
+.zijdicht .zv{display:none}.inkast:not(.zijdicht) .zo{display:none}
+.zo{border-radius:7px;padding:1px 9px;font-size:15px;font-weight:800;color:#10131c;background:#8fd694}.zo.g1{background:#f0c04c}.zo.g2{background:#ff9a8a}.zo.nw{animation:zo .5s ease-out 2}
+@container spel (max-width:1100px){.pad .zs{font-size:14px;line-height:1.3}}
+@keyframes zij{from{transform:translateX(40px);opacity:0}}
+@keyframes zo{40%{transform:scale(1.22)}}
+</style>
 <style id="vast-zoek">
 .zk{margin:10px 0 6px}.zk .zv{position:relative}.zk input{display:block;width:100%!important;height:48px!important;box-sizing:border-box;margin:0;padding:0 50px 0 14px;border:2px solid #7d9092;border-radius:12px;background:#fff;color:#1b2326;font:600 17px/1.2 inherit;font-family:inherit;font-size:17px;-webkit-appearance:none;appearance:none}.zk input::placeholder{color:#5f6f73;opacity:1}
 .zk input::-webkit-search-cancel-button{display:none}.zk .zx{position:absolute;right:2px;top:2px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:10px;background:none;color:#1b2326;font:700 24px/1 system-ui}
@@ -90,7 +108,7 @@ header{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 16px}
 h1{font:700 28px/1 "Oleo Script",Georgia,serif;margin:0 auto 0 0;color:var(--brass)}
 header button{background:#5a3427;padding:4px 12px;font-size:15px;min-height:40px}
 </style>
-<header><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1>Rikken</h1><button data-a="sheet" data-v="score">Schrift</button><button data-a="sheet" data-v="rules">Regels</button><button data-a="sheet" data-v="menu">Opties</button></header>
+<header><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1>Rikken</h1><button data-a="sheet" data-v="score">Schrift</button><button data-a="sheet" data-v="rules">Regels</button><button data-a="sheet" data-v="menu">Opties</button><button data-zij aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h18v16H3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="zv" d="M14 4h7v16h-7z" fill="currentColor"/><path d="M14 4v16" stroke="currentColor" stroke-width="2.4"/></svg>Stand en coach<span class="zo" hidden></span></button></header>
 <style>
 #table{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 6px;border-radius:14px;border:7px solid var(--navy);outline:2px solid var(--brass);outline-offset:-5px;position:relative;overflow:hidden;background-color:var(--rug);
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%235c1220' stroke-width='3'%3E%3Cpath d='M36 4 68 36 36 68 4 36z'/%3E%3Cpath d='M36 18 54 36 36 54 18 36z' fill='%23761826'/%3E%3C/g%3E%3Cpath d='M36 28 44 36 36 44 28 36z' fill='%2316264a' opacity='.75'/%3E%3Cg fill='%23b5642f' opacity='.55'%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='72' cy='0' r='5'/%3E%3Ccircle cx='0' cy='72' r='5'/%3E%3Ccircle cx='72' cy='72' r='5'/%3E%3C/g%3E%3C/svg%3E")}
@@ -236,7 +254,7 @@ header{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 16px}
 h1{font:700 28px/1 "Oleo Script",Georgia,serif;margin:0 auto 0 0;color:var(--brass)}
 header button{background:#5a3427;padding:4px 12px;font-size:15px;min-height:40px}
 </style>
-<header><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1>Klaverjassen</h1><button data-a="sheet" data-v="score">Schrift</button><button data-a="sheet" data-v="rules">Regels</button><button data-a="sheet" data-v="menu">Opties</button></header>
+<header><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1>Klaverjassen</h1><button data-a="sheet" data-v="score">Schrift</button><button data-a="sheet" data-v="rules">Regels</button><button data-a="sheet" data-v="menu">Opties</button><button data-zij aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h18v16H3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="zv" d="M14 4h7v16h-7z" fill="currentColor"/><path d="M14 4v16" stroke="currentColor" stroke-width="2.4"/></svg>Stand en coach<span class="zo" hidden></span></button></header>
 <style>
 #table{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 6px;border-radius:14px;border:7px solid var(--navy);outline:2px solid var(--brass);outline-offset:-5px;position:relative;overflow:hidden;background-color:var(--rug);
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Cg fill='%23452660'%3E%3Cpath transform='translate(6 6) scale(.26)' d='M50 3a22 22 0 0 1 19 33A22.5 22.5 0 1 1 55 67c1 14 5 23 14 30H31c9-7 13-16 14-30A22.5 22.5 0 1 1 31 36 22 22 0 0 1 50 3z'/%3E%3Cpath transform='translate(44 44) scale(.26)' d='M50 3a22 22 0 0 1 19 33A22.5 22.5 0 1 1 55 67c1 14 5 23 14 30H31c9-7 13-16 14-30A22.5 22.5 0 1 1 31 36 22 22 0 0 1 50 3z'/%3E%3C/g%3E%3Cg fill='%23f0c04c' opacity='.28'%3E%3Ccircle cx='57' cy='19' r='2.5'/%3E%3Ccircle cx='19' cy='57' r='2.5'/%3E%3C/g%3E%3C/svg%3E")}
@@ -411,7 +429,7 @@ h1{font:700 27px/1 "Oleo Script",Georgia,serif;margin:0 auto 0 0;color:var(--but
 header button{background:#1d4b52;padding:4px 12px;font-size:15px;min-height:40px}
 @container spel (max-width:480px){.inkast header h1{display:none}.inkast:not(.pad) header button:not([data-kast]){flex:1}}
 </style>
-<header><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1>Mahjong</h1><div id="conl"></div><button data-a="sheet" data-v="score">Schrift</button><button data-a="sheet" data-v="combi">Waarde</button><button data-a="sheet" data-v="rules">Regels</button><button data-a="sheet" data-v="menu">Opties</button></header>
+<header><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1>Mahjong</h1><div id="conl"></div><button data-a="sheet" data-v="score">Schrift</button><button data-a="sheet" data-v="combi">Waarde</button><button data-a="sheet" data-v="rules">Regels</button><button data-a="sheet" data-v="menu">Opties</button><button data-zij aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h18v16H3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="zv" d="M14 4h7v16h-7z" fill="currentColor"/><path d="M14 4v16" stroke="currentColor" stroke-width="2.4"/></svg>Stand en coach<span class="zo" hidden></span></button></header>
 <style>
 #table{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 6px;border-radius:12px;border:7px solid var(--lac);box-shadow:inset 0 0 0 2px #7c1a13;position:relative;overflow:hidden;background-color:var(--felt);
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%2314625f' stroke-width='2.5'%3E%3Cpath d='M0 32h12V12h20V0M64 32H52V12H32M0 32h12v20h20v12M64 32H52v20H32'/%3E%3Cpath d='M24 24h16v16H24z'/%3E%3C/g%3E%3C/svg%3E")}
@@ -711,7 +729,8 @@ button{font:inherit;cursor:pointer}
 <section class="band"><div class="in">
   <div class="head">
     <div class="tt"><button class="btn ghost" data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><div><h1>Toepen</h1><p><span id="wie"></span> Wie 10 strafpunten haalt, ligt eruit.</p></div></div>
-    <div class="hright"><label class="opt tmp">Tempo <select id="tempo"><option value="3.1">Heel rustig</option><option value="1.6">Rustig</option><option value="1">Normaal</option><option value=".4">Snel</option></select></label><label class="opt"><input type="checkbox" id="vw7"> Vuile was ook met drie plaatjes en een 7</label><button class="btn ghost" data-act="new">Nieuw spel</button></div>
+    <div class="hright"><label class="opt tmp">Tempo <select id="tempo"><option value="3.1">Heel rustig</option><option value="1.6">Rustig</option><option value="1">Normaal</option><option value=".4">Snel</option></select></label><label class="opt"><input type="checkbox" id="vw7"> Vuile was ook met drie plaatjes en een 7</label><button class="btn ghost" data-act="new">Nieuw spel</button><button class="btn ghost" data-zij aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h18v16H3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="zv" d="M14 4h7v16h-7z" fill="currentColor"/><path d="M14 4v16" stroke="currentColor" stroke-width="2.4"/></svg>Coach<span class="zo" hidden></span></button></div>
+    <div class="zs" id="zs"></div>
   </div>
   <div class="wrap">
     <div class="panel links"><h3>Volgorde</h3><p class="vg">10 9 8 7 A H V B</p><p>De 10 is de hoogste, de boer de laagste.</p><h3>Onthoud</h3><p>Alleen de vierde slag telt. Bekennen moet, troef is er niet.</p><p>Passen kost de inzet van vóór de toep.</p><h3>Toetsen</h3><div id="tk"></div></div>
@@ -1121,7 +1140,7 @@ env.on(document,'keydown',e=>{const k=toets(e,{t:'#tip',p:'[data-a=bid][data-v="
  if(mijn&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();const L=legal(S,0),a=sortH(G.h[0]).filter(c=>L.includes(c)),i=a.indexOf(sel),n=a.length;sel=a[i<0?(k==='arrowright'?0:n-1):(i+(k==='arrowright'?1:-1)+n)%n];render()}
  else if(k==='enter'){e.preventDefault();if(mijn){if(sel>=0)myCard(sel)}else if(G.phase==='play'&&S.t.length===4){env.ct(timer);next()}else{const b=document.querySelector('.panel .main:not([data-a=bid])');if(b)b.click()}}});
 const TAG=['Goed','Kan beter','Minder slim'],tag=g=>`<span class="tag ${g>1?'x':g?'m':''}">${TAG[g]}</span>`;
-function side(){links();if(!env.PAD())return;const l=G.log[G.log.length-1],rv=G.rev.slice(-3).reverse();
+function side(){links();env.oord(opt.coach?G.rev:[]);if(!env.PAD())return;const l=G.log[G.log.length-1],rv=G.rev.slice(-3).reverse();
  $('side').innerHTML=`<section><h3>Stand</h3><div class="st">${PN.map((n,p)=>`<span>${n}</span><b>${G.total[p]}</b>`).join('')}</div><p>${rondeT()}</p></section>
  <section><h3>Vorige slag</h3>${l?`<div class="vs">${l.t.map(x=>`<div class="${x.p===l.w?'w':''}">${face(x.c,'','tabindex="-1"')}${NM[x.p]}</div>`).join('')}</div>${l.r.length?`<p>Roem: ${rl(l.r)}</p>`:''}`:'<p>Nog geen slag gespeeld.</p>'}</section>
  <section class="gr"><h3>Coach</h3>${!opt.coach?'<p>De coach staat uit. Je zet hem aan bij Opties.</p>':rv.length?rv.map(x=>`<p>${tag(x.g)} ${revt(x)}. ${x.y}</p>`).join(''):'<p>Hier lees je straks hoe je speelde. Tik op Tip als je twijfelt.</p>'}</section>`}
@@ -1494,7 +1513,7 @@ function links(){if(!env.DESK())return;const bied=G.phase==='bid'||G.phase==='ch
 env.on(document,'keydown',e=>{const k=toets(e,{t:'#tip',p:'[data-a=bid][data-v=pas]',s:'header [data-v=score]',r:'header [data-v=rules]'});if(!k)return;const S=G.S,mijn=G.phase==='play'&&S.turn===0&&S.t.length<4;
  if(mijn&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();const L=blindOn?null:legal(S,0),a=sortH(G.h[0]).filter(c=>!L||L.includes(c)),i=a.indexOf(sel),n=a.length;sel=a[i<0?(k==='arrowright'?0:n-1):(i+(k==='arrowright'?1:-1)+n)%n];render()}
  else if(k==='enter'){e.preventDefault();if(mijn){if(sel>=0)myCard(sel)}else if(G.phase==='play'&&S.t.length===4){env.ct(timer);next()}else{const b=document.querySelector('.panel .main:not([data-v=pas])');if(b)b.click()}}});
-function side(){links();if(!env.PAD())return;const l=G.log[G.log.length-1],rv=G.rev.slice(-3).reverse();
+function side(){links();env.oord(opt.coach?G.rev:[]);if(!env.PAD())return;const l=G.log[G.log.length-1],rv=G.rev.slice(-3).reverse();
  $('side').innerHTML=`<section><h3>Stand</h3><div class="st">${NM.map((n,p)=>`<span>${n}</span><b>${sgn(G.total[p])}</b>`).join('')}</div></section>
  <section><h3>Vorige slag</h3>${l?`<div class="vs">${l.t.map(x=>`<div class="${x.p===l.w?'w':''}">${face(x.c,'','tabindex="-1"')}${NM[x.p]}</div>`).join('')}</div>`:'<p>Nog geen slag gespeeld.</p>'}</section>
  <section class="gr"><h3>Coach</h3>${!opt.coach?'<p>De coach staat uit. Je zet hem aan bij Opties.</p>':rv.length?rv.map(x=>`<p><span class="tag ${x.g>1?'x':x.g?'m':''}">${['Goed','Kan beter','Minder slim'][x.g]}</span> ${revt(x)}. ${x.y}</p>`).join(''):'<p>Hier lees je straks hoe je speelde. Tik op Tip als je twijfelt.</p>'}</section>`}
@@ -2213,7 +2232,7 @@ function links(){if(!env.DESK())return;let h='';const bezig=G.op>=0;
 env.on(document,'keydown',e=>{const k=toets(e,{t:'[data-a=tip]',d:'#act [data-v=doel]',m:'#act [data-a=hu],#act [data-a=zhu],#act [data-v=win]',p:'#act [data-v=pung]',c:'#act [data-v^=chow]',k:'#act [data-v=kong],#act [data-a=kong],#act [data-a=zkong]',x:'#act [data-v=pas]',s:'header [data-v=score]',r:'header [data-v=rules]',w:'header [data-v=combi]'});if(!k)return;const mijn=G.phase==='turn'&&G.turn===0&&!(G.op>=0);
  if(mijn&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();const n=G.h[0].length;sel=sel<0?(k==='arrowright'?0:n-1):(sel+(k==='arrowright'?1:-1)+n)%n;render()}
  else if(k==='enter'){e.preventDefault();if(mijn){const b=document.querySelector('#hand .sel');if(b)throwT(+b.dataset.x)}else{const b=document.querySelector('#act .main:not([data-a=cl]),.panel .main');if(b)b.click()}}});
-function side(){links();if(!env.PAD())return;const rv=G.rev.slice(-3).reverse();let d='';
+function side(){links();env.oord(opt.coach?G.rev:[]);if(!env.PAD())return;const rv=G.rev.slice(-3).reverse();let d='';
  if(opt.coach&&!opt.zelf&&G.phase!=='done'&&!(G.op>=0)){const c=cnt(G.h[0]),own=G.h[0].length%3===2,e=own?think()[0]:evalHand(G,0,c,G.m[0],seen(G,0));
   d=own&&complete(c,G.m[0])?'<p>Je hand is compleet.</p>':e.sh>0?`<div class="big">${e.sh+1}</div><p>stenen nodig voor ${DOEL?DOELN()[DOEL]:'mahjong'}</p>`:own?'<div class="big">1</div><p>steen nodig voor mahjong, als je nu de juiste weggooit</p>':`<p><b>Wachtend spel.</b> Je hebt nog één steen nodig: ${e.w.map(T).join(' of ')}. Daarvan zijn er nog ${e.u} in omloop.</p>`}
  $('side').innerHTML=`<section><h3>Stand</h3><div class="st">${NM.map((n,p)=>`<span>${n} <em style="font-style:normal;opacity:.75">${WN[seatW(G,p)]}</em></span><b>${sgn(G.total[p])}</b>`).join('')}</div></section>${d?`<section><h3>Jouw hand</h3>${d}</section>`:''}
@@ -2568,7 +2587,10 @@ function render(){
   if(myTurn)acts+=`<button class="btn gold" data-act="toep" ${canToep(0)?'':'disabled'}>Toep!</button>`;
   $('hz').className='handzone '+(isOn(0)?'on':'');
   $('hz').innerHTML=`<div class="me"><span class="nm">Jij</span>${tally(S.pl[0].sc)}<span class="chips">${chips(0)}</span></div><div class="hand ${myTurn?'play':''}">${hand}</div><div class="acts">${acts}</div>`;
-  $('coach').innerHTML=coach();
+  const uit=coach(),klaar=S.phase==='end'||S.phase==='over',al=(uit.match(/<p>.*?<\/p>/g)||[]).filter(x=>!x.includes('toepte als laatste'));
+  $('coach').innerHTML=uit;env.oord(klaar&&R.rev?R.rev.map(x=>({g:['goed','twijfel','fout'].indexOf(x.k)})).sort((a,b)=>a.g-b.g):[]);
+  // Coach dicht: het advies zonder de inleiding staat bovenaan; de uitleg na de ronde past daar niet
+  $('zs').innerHTML=klaar?(R.rev.length?'<div>Tik op <b>Coach</b> voor uitleg bij jouw keuzes.</div>':''):`<div>${(al.length>1?al.slice(1):al).map(x=>x.slice(3,-4)).join(' ')}</div>`;
   $('log').innerHTML=S.log.slice(0,14).map(m=>`<li>${m}</li>`).join('');
 }
 function coach(){
@@ -3401,6 +3423,11 @@ const $=i=>document.getElementById(i),KEY='kast-v1';
 const GEH={},ls={getItem(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in GEH?GEH[k]:null},setItem(k,v){GEH[k]=v;try{localStorage.setItem(k,v)}catch(e){}}}; // geheugen als opslag ontbreekt
 const lees=k=>{try{return JSON.parse(ls.getItem(k))}catch(e){return null}};
 let ind=(lees(KEY)||{}).ind||'auto';let nu=null,op=null,W=0,H=0;
+// Het paneel met stand en coach op de iPad: het toestel onthoudt of het open staat
+const ZIJ='kast-zij';let zij=ls.getItem(ZIJ)==='1';
+const zijZet=()=>{$('houder').classList.toggle('zijdicht',!zij);const b=$('houder').querySelector('[data-zij]');if(b)b.setAttribute('aria-expanded',zij)};
+function oord(rev){const e=$('houder').querySelector('.zo');if(!e)return;const n=rev.length,g=n?rev[n-1].g:0,was=e.dataset.n;e.hidden=!n;e.dataset.n=n;e.textContent=n?['Goed','Kan beter','Minder slim'][g]:'';
+ if(was!==String(n)){e.className='zo g'+g;if(n&&was!==undefined){void e.offsetWidth;e.classList.add('nw')}}}
 // Een fout in het spel: laat zien wat er misging. Een losse html-app toont anders alleen 'Script error.'
 function foutMeld(e,w){const t=`${e&&e.message||e} (${w})`,p=String(e&&e.stack||'').match(/:\d+:\d+/g);console.error('Spellenkast: '+t);if($('foutm'))return;
  const d=document.createElement('div');d.id='foutm';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff8e6;color:#1a1c26;border-radius:12px;padding:12px;font:500 16px/1.4 system-ui';
@@ -3436,8 +3463,8 @@ const kastStijl=[...document.querySelectorAll('style')].filter(x=>!x.id.startsWi
 function dicht(){if(op)op();op=null;nu=null;$('houder').textContent='';$('speel').classList.remove('aan');kastStijl.forEach(x=>x.media='');$('kast').hidden=false;kast()}
 function speel(id){if(nu===id)return;if(nu)dicht();const los=[];nu=id;
  $('kast').hidden=true;kastStijl.forEach(x=>x.media='not all');$('houder').className='inkast';$('speel').classList.add('aan');maat();
- const d=document.createElement('div');d.className='spel';d.append($('t-'+id).content.cloneNode(true));$('houder').append(d);
- const tm=new Set(),env={ls,claude:undefined,W:()=>W,H:()=>H,PAD:()=>$('houder').classList.contains('pad'),DESK:()=>$('houder').classList.contains('desk'),
+ const d=document.createElement('div');d.className='spel';d.append($('t-'+id).content.cloneNode(true));$('houder').append(d);zijZet();
+ const tm=new Set(),env={ls,oord,claude:undefined,W:()=>W,H:()=>H,PAD:()=>$('houder').classList.contains('pad'),DESK:()=>$('houder').classList.contains('desk'),
   on(t,e,f0,o){const f=vang(f0,id+', '+e);t.addEventListener(e,f,o);los.push(()=>t.removeEventListener(e,f,o))},
   t(f,ms){const i=setTimeout(()=>{tm.delete(i);vang(f,id+', timer')()},ms);tm.add(i);return i},ct(i){clearTimeout(i);tm.delete(i)},
   ro(f){let r=0;const mt=new WeakMap(),o=new ResizeObserver(l=>{let n=0;for(const x of l){const m=Math.round(x.contentRect.width)+'x'+Math.round(x.contentRect.height);if(mt.get(x.target)!==m){mt.set(x.target,m);n=1}}if(n&&!r)r=requestAnimationFrame(()=>{r=0;vang(f,id+', maat')()})});los.push(()=>cancelAnimationFrame(r));los.push(()=>o.disconnect());return o}};
@@ -3447,6 +3474,7 @@ function open(){const id=location.hash.slice(1);if(SP.some(x=>x.id===id))speel(i
 const hash=h=>{try{if(location.hash.slice(1)!==h)location.hash=h}catch(e){}};
 document.addEventListener('click',e=>{if(!e.target.closest)return;
  if(e.target.closest('[data-kast]')){dicht();hash('');return}
+ if(e.target.closest('[data-zij]')){zij=!zij;ls.setItem(ZIJ,zij?'1':'0');zijZet();return}
  if(nu)return;if(e.target.closest('[data-wie]')){wieMenu();$('wie-d').showModal();return}const s=e.target.closest('[data-s]'),l=e.target.closest('[data-l]');
  if(s){speel(s.dataset.s);hash(s.dataset.s)}
  if(l){ind=l.dataset.l;ls.setItem(KEY,JSON.stringify({ind}));kast()}});
