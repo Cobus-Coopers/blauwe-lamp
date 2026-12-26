@@ -1,5 +1,5 @@
 // Bewaart het hele spel op het apparaat. De versie verandert bij elke update; daaraan ziet het apparaat dat er iets nieuws is.
-const VERSIE = '22bb5824a70d', KAST = 'spellenkast-' + VERSIE;
+const VERSIE = 'b375cc48dfde', KAST = 'spellenkast-' + VERSIE;
 const BESTANDEN = ['./', 'schil.js', 'manifest.webmanifest', 'icoon-180.png', 'icoon-192.png', 'icoon-512.png', 'spel/'];
 
 // Pas als alles binnen is, telt de nieuwe versie. Valt internet halverwege weg, dan blijft de oude gewoon werken.
