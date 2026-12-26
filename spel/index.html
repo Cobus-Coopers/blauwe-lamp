@@ -570,6 +570,12 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .lg3 .weg{display:flex;flex-wrap:wrap;gap:calc(var(--s)*.18) 1.5px}.vk>.ms{--s:var(--ms);margin-top:auto;padding-bottom:3px;justify-content:flex-start;flex-wrap:nowrap}
 .vk.ik{grid-column:1/4;--s:var(--si);--ms:var(--si);flex-direction:row;align-items:center;gap:10px}.ik .kop{height:auto}.ik>.ms{margin:0;padding:0}.ik .weg{flex-wrap:nowrap}
 .lig .panel{width:min(98%,720px);padding:8px 12px}.lig .panel h2{font-size:18px;margin-bottom:3px}.lig .panel p.ster{font-size:22px;margin-bottom:4px}.lig .panel ul{columns:2;margin:6px 0 4px;font-size:14px}.lig .panel li{break-inside:avoid}.lig .res{margin:4px 0}.lig .res div{padding:2px}
+/* iPad liggend en MacBook: windronde en muur naast de knoppen, zodat de tafel hoger wordt en de stenen groter */
+@container spel (min-aspect-ratio:11/10){.pad #con{display:none}.pad header h1{margin-right:0}.pad #conl{display:block;flex:1;text-align:center;font-weight:800;font-size:16px;line-height:1.25;white-space:nowrap}.pad #conl u{text-decoration:none;color:var(--but)}
+.pad:not(.desk) #conl span{display:block}.pad:not(.desk) #conl i{display:none}.desk #conl{font-size:18px}}
+@container spel (min-aspect-ratio:11/10) and (max-width:1250px){.pad:not(.desk) header button{padding-inline:11px}}
+@container spel (min-aspect-ratio:11/10) and (max-width:1150px){.pad:not(.desk) header h1{display:none}.pad:not(.desk) #conl{font-size:15px}}
+#conl i{font-style:normal}
 /* Loep: de steen onder de muis, groot */
 #loep{position:absolute;z-index:20;pointer-events:none;--s:92px;padding:10px 12px 8px;border-radius:14px;background:#0b282df7;box-shadow:0 0 0 2px var(--but),0 8px 22px #000a;color:#fff;text-align:center;font-size:17px;line-height:1.2;width:max-content;max-width:calc(100% - 12px)}#loep[hidden]{display:none}
 #loep.meer{--s:68px}#loep>div{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}#loep span{display:flex;flex-direction:column;align-items:center;gap:15px;font-weight:700;font-size:15px}#loep>b{display:block;margin-top:16px}#loep>b::first-letter{text-transform:uppercase}
@@ -2182,7 +2188,7 @@ function size(){const m=$('mid');if(G&&LIG()!==$('app').classList.contains('lig'
 function render(){
  if(G.phase!=='done')G.door=+opt.door||0;
  const act=G.phase==='turn'?G.turn:-1,done=G.phase==='done';
- const lig=LIG();$('app').classList.toggle('lig',lig);$(lig?'conl':'con').innerHTML=`Windronde <u>${WN[G.round]}</u> · jij bent <u>${WN[seatW(G,0)]}</u>${PAD_()?` · potje ${G.nr}`:''}${G.op>=0?'':` · muur ${live(G)}`}${G.tel==='nl'?G.mind?` · min. ${G.mind}× dubbel`:'':G.min?` · min. ${G.min} faan`:''}`;
+ const lig=LIG();$('app').classList.toggle('lig',lig);const rest=[PAD_()?`potje ${G.nr}`:'',G.op>=0?'':`muur ${live(G)}`,G.tel==='nl'?G.mind?`min. ${G.mind}× dubbel`:'':G.min?`min. ${G.min} faan`:''].filter(Boolean).join(' · ');$('con').innerHTML=$('conl').innerHTML=`<span>Windronde <u>${WN[G.round]}</u> · jij bent <u>${WN[seatW(G,0)]}</u></span>${rest?`<i> · </i><span>${rest}</span>`:''}`;
  const who=p=>`<div class="who ${act===p?'on':''}" data-fl="${G.f[p]}">${roep&&roep.p===p&&p?`<span class="roep">${roepT()}</span>`:''}${p?F[p]:''}<div><b>${NM[p]}</b> <em>${WN[seatW(G,p)]}</em>${G.f[p].length?`<br>${env.PAD()?`<span class="fls">${G.f[p].map(x=>sm(x)).join('')}</span>`:`${G.f[p].length===1?'bloem':'bloemen'} ${G.f[p].map(x=>(x-34)%4+1).join(' ')}`}`:''}</div>${env.PAD()&&p&&!done?`<div class="bks">${'<span class="t bk"></span>'.repeat(G.h[p].length)}</div>`:''}</div>`;
  const ms=p=>G.m[p].length?`<div class="ms">${G.m[p].map(m=>setl(m)).join('')}</div>`:'';
  const rv=p=>`<div class="r${p}">${G.d[p].map((x,i)=>sm(x,G.last&&!G.last.rob&&G.last.p===p&&i===G.d[p].length-1?'new':'')).join('')}</div>`;
