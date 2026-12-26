@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Spellenkast</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=4,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spellenkast">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#6a3a22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="icon" type="image/png" href="icoon-192.png">
+<style>
+/* Dit is alleen de lijst om het spel heen. Het spel zelf staat in spel/index.html en blijft vrij van camera en balkjes. */
+:root{--b:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--l:env(safe-area-inset-left,0px);--o:env(safe-area-inset-bottom,0px)}
+/* Liggende iPhone: het scherm is laag, dus het spel krijgt minstens 330 punten hoogte als dat kan */
+@media(orientation:landscape) and (max-height:500px){:root{--o:clamp(0px,100vh - 330px,env(safe-area-inset-bottom,0px))}}
+html{height:100%;background:#f1b63c;-webkit-text-size-adjust:100%}
+@media(prefers-color-scheme:dark){html{background:#94601a}}
+body{margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+#spel{position:absolute;border:0;display:block;top:var(--b);left:var(--l);width:calc(100% - var(--l) - var(--r));height:calc(100% - var(--b) - var(--o))}
+.rand{position:absolute;left:0;right:0}
+#boven{top:0;height:var(--b);background:#6a3a22}
+#onder{bottom:0;height:var(--o)}
+#tip{position:absolute;left:12px;right:12px;bottom:calc(var(--o) + 12px);max-width:520px;margin:auto;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:#fff8e8;color:#2b150c;border:2px solid #8f5230;border-radius:14px;padding:12px 8px 12px 16px;font:600 16px/1.35 system-ui,sans-serif}
+#tip[hidden]{display:none}
+#tip span{flex:1}
+#tip button{flex:none;min-width:64px;min-height:44px;border:0;border-radius:10px;background:#6a3a22;color:#fff3dc;font:inherit}
+</style></head><body>
+<div class="rand" id="boven"></div><div class="rand" id="onder"></div>
+<iframe id="spel" src="spel/" title="Spellenkast" allow="autoplay"></iframe>
+<div id="tip" role="status" hidden><span></span><button type="button">Oké</button></div>
+<script src="schil.js"></script>
+</body></html>
