@@ -770,7 +770,7 @@ button{font:inherit;cursor:pointer}
 <template id="t-bridge"><style>.spel{height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}</style><style>
 /* VOICE everyday, a study tool used in short sessions
    IDEA the bridge table: green baize with your hand on it, and the plastic bidding box beside it
-   PICTURE your 13 cards sorted per suit in big type on the baize, the auction above, the bidding box as tappable bid cards
+   PICTURE your 13 real playing cards fanned on the baize, as in rikken, the auction above, the bidding box as tappable bid cards
    COLOUR white ground, baize green #0f5a3c, four-colour suits (spade ink, heart red, diamond orange, club green), pas-card green
    TYPE Archivo 800 + Inter
    LAYOUT laptop: drill tabs, then hand on baize left and bidding box + feedback right; phone: tabs, hand, box, feedback stacked */
@@ -800,12 +800,19 @@ h3{font-size:19px;margin-bottom:4px}
 .auction .h{font:500 13px Inter,sans-serif;color:#bfe0cf}
 .auction .q{color:#ffd76a}
 .prompt{font:700 clamp(20px,2.6cqw,24px)/1.2 Archivo,sans-serif;margin:0}
-.hand{background:var(--card);color:var(--sp);border-radius:14px;padding:6px 16px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
-.row{display:flex;align-items:baseline;gap:14px;padding:7px 0;border-top:1px solid #e6e8e4}
-.row:first-child{border-top:0}
-.sym{font-size:30px;line-height:1;width:28px;text-align:center;flex:none}
-.cards{font:800 clamp(24px,3.4cqw,30px)/1.1 Archivo,sans-serif;letter-spacing:.04em;word-spacing:.18em}
-.cnt{margin-left:auto;font:500 13px Inter,sans-serif;color:#7a827e;white-space:nowrap}
+/* Echte kaarten: op de telefoon twee rijen, op iPad en MacBook een waaier. --k is de plaats vanaf het midden */
+.hand{container:hand/inline-size;width:100%}
+.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 4px}
+.kaart{flex:none;width:min(calc((100cqw - 25px)/7),62px);aspect-ratio:100/138;background:#fff;border-radius:7px;box-shadow:0 0 0 1px #0003,0 3px 0 #0005;overflow:hidden}
+.krt{width:100%;height:100%;display:block}
+.pad .hand{flex-wrap:nowrap;gap:0;align-items:flex-end;padding:4px 0 22px}
+.pad .klaar .kaart{--kw:min(17cqw,108px)}
+.pad .kaart{--kw:min(21cqw,138px);width:var(--kw);aspect-ratio:100/140;border-radius:9px;box-shadow:0 0 0 1px #0004,-3px 2px 6px #0004;margin-left:calc((96cqw - var(--kw) - 30px)/12 - var(--kw));transform:translateY(calc(var(--k)*var(--k)*.5px)) rotate(calc(var(--k)*1.1deg))}
+.pad .kaart.nk{margin-left:calc((96cqw - var(--kw) - 30px)/12 - var(--kw) + 10px)}
+.pad .kaart:first-child{margin-left:0}
+@media(prefers-reduced-motion:no-preference){.kaart{animation:deel .25s ease-out backwards}}
+@keyframes deel{from{opacity:0}}
+#mv:empty{display:none}#mv{display:flex;flex-direction:column;gap:12px}.kop{font:700 18px Archivo,sans-serif;margin:0}
 .s{color:var(--sp)}.h-{color:var(--he)}.d{color:var(--di)}.c{color:var(--cl)}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .fact{background:rgba(0,0,0,.25);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
@@ -838,32 +845,46 @@ h3{font-size:19px;margin-bottom:4px}
 .code p{margin:4px 0 0;color:var(--mut)}
 .code p b{color:var(--ink);font-weight:600}
 .note{color:var(--mut);font-size:14px;margin-top:20px}
-@media(prefers-reduced-motion:no-preference){.hand{animation:in .3s ease-out}}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
 [data-kast]{display:none}
-.tkn{display:none}.desk .tkn{display:block;color:var(--mut);font-size:15px;margin:10px 0 0}.desk .bids{counter-reset:b 0}.desk .bid::before{counter-increment:b;content:counter(b);position:absolute;top:3px;left:7px;font:700 12px system-ui;opacity:.55}.desk .bid:nth-child(10)::before{content:"0"}.pad.desk .in{max-width:1560px}
+.tkn{display:none}.desk .tkn{display:block;color:var(--mut);font-size:15px;margin:10px 0 0}.desk .bids{counter-reset:b 0}.desk .bids:not(.rooster) .bid::before{counter-increment:b;content:counter(b);position:absolute;top:3px;left:7px;font:700 12px system-ui;opacity:.55}.desk .bids:not(.rooster) .bid:nth-child(10)::before{content:"0"}.pad.desk .in{max-width:1560px}
 .inkast [data-kast]{display:inline-grid;place-items:center;padding:0 10px}.tt{display:flex;gap:14px;align-items:center}.inkast .band:first-of-type{padding-top:12px}
 .pad .in{max-width:1400px}.pad .band:first-of-type{padding:12px 24px}.pad .top,.pad .tabs{margin-bottom:12px}.pad .tab{font-size:18px;min-height:50px;padding:10px 24px}
 .pad .grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}.pad .table{padding:26px 30px;border-radius:30px;gap:18px;justify-content:space-between;border:12px solid #4a2f1c}
-.pad .prompt{font-size:28px}.pad .auction div{font-size:23px}.pad .auction .h{font-size:16px}.pad .cards{font-size:clamp(32px,4cqw,44px)}.pad .sym{font-size:44px;width:44px}.pad .row{padding:4px 0}.pad .cnt{font-size:17px}.pad .fact{font-size:18px;padding:6px 16px;white-space:normal}
+.pad .prompt{font-size:28px}.pad .auction div{font-size:23px}.pad .auction .h{font-size:16px}.pad .fact{font-size:18px;padding:6px 16px;white-space:normal}
 .pad .bids{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}.pad .bid{height:76px;font-size:30px}.pad .bid small{font-size:14px;bottom:5px}.pad .fb{flex:1;font-size:19px}.pad .verdict{font-size:30px}.pad .btn{font-size:19px;min-height:52px}
+.auction .p{color:#bfe0cf;font-weight:500}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:-8px 0 18px}.sub[hidden],#boxvak[hidden]{display:none}
+.stab{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}.stab[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--baize)}.stab:focus-visible,summary:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.bids.rooster{grid-template-columns:repeat(5,minmax(0,1fr))}.rooster .pas{grid-column:1/-1;height:46px}.rooster .bid{font-size:20px}.rooster .bid:disabled:not(.right,.wrong,.pas){opacity:.3}
+.zacht{color:var(--mut);margin:0 0 12px}
+details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--baize);color:#fff;display:grid;place-items:center;font-size:15px}
+.verloop{list-style:none;margin:0 0 14px;padding:0}.verloop li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.94em;line-height:1.4}
+.deel{margin:26px 0 0;font-size:22px}.codes .deel{grid-column:1/-1;margin:14px 0 -4px}
+#tafelvak,#fb{scroll-margin-top:8px}
+@container spel (max-width:859px){.side.na .fb{order:-1}}
+@container spel (max-width:480px){.table{padding:14px 10px;border-radius:18px}.tab{padding:8px 13px}.top p{font-size:15px}.box{padding:14px 12px}}
+.pad .stab{font-size:17px;min-height:48px;padding:8px 20px}.pad .sub{margin:-2px 0 12px}.pad .rooster .pas{height:56px}.pad .rooster .bid{font-size:27px;height:64px}.pad .kop{font-size:22px}.pad .deel{font-size:26px}
+@container spel (max-aspect-ratio:11/10){.pad .grid{grid-template-columns:minmax(0,1fr)}}
+.table .prompt .s,.table .auction .s{color:#fff}.table .prompt .h-,.table .auction .h-{color:#ff97a4}.table .prompt .d,.table .auction .d{color:#ffb36b}.table .prompt .c,.table .auction .c{color:#8fe3b0}
 </style>
 
 <section class="band"><div class="in">
   <div class="top">
-    <div class="tt"><button class="btn ghost" data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><div><h1>Biedtrainer</h1><p>Kijk naar je hand, tel je punten en kies je bod. Na elk bod zie je waarom het goed of fout was.</p></div></div>
+    <div class="tt"><button class="btn ghost" data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><div><h1>Biedtrainer</h1><p>Kijk naar je hand, tel je punten en kies je bod. Na elk bod zie je waarom het goed of fout was. De tegenstanders passen steeds.</p></div></div>
     <div class="score" id="score"></div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="sub" id="sub" role="group" aria-label="Welke situatie"></div>
   <div class="grid">
-    <div class="table">
+    <div class="table" id="tafelvak">
       <div class="auction" id="auction"></div>
       <p class="prompt" id="prompt"></p>
+      <div id="mv"></div>
       <div class="hand" id="hand"></div>
       <div class="facts" id="facts"></div>
     </div>
-    <div class="side">
-      <div class="box"><h3>Biedbox</h3><div class="bids" id="bids"></div><p class="tkn">Toetsen: de cijfers in de hoek kiezen een bod, Enter geeft een nieuwe hand.</p></div>
+    <div class="side" id="zijkant">
+      <div class="box" id="boxvak"><h3>Biedbox</h3><div class="bids" id="bids"></div><p class="tkn" id="toets"></p></div>
       <div class="box fb" id="fb"></div>
     </div>
   </div>
@@ -872,6 +893,7 @@ h3{font-size:19px;margin-bottom:4px}
 <section class="band" style="padding-top:0"><div class="in">
   <h2>Wat elk bod betekent</h2>
   <p style="color:var(--mut);margin:0">Zo bieden de meeste Nederlandse spelers. Een bod is vaak een afgesproken boodschap aan je partner. Hieronder staat wat elk bod betekent.</p><p style="color:var(--mut);margin:8px 0 0"><b>Hoge kleuren</b> zijn schoppen en harten, <b>lage kleuren</b> zijn ruiten en klaveren. Een <b>5-kaart</b> is vijf kaarten van één kleur. <b>SA</b> is sans atout: zonder troef. <b>Evenwichtig</b> betekent dat je kaarten goed over de vier kleuren verdeeld zijn. De <b>manche</b> is een contract dat een flinke premie oplevert, zoals 3SA of 4♥.</p>
+  <h3 class="deel">Openen</h3>
   <div class="codes">
     <div class="code"><div class="k">Punten tellen</div><p>Aas 4, heer 3, vrouw 2, boer 1. Met <b>12 of meer</b> open je, met minder pas je meestal. De zwakke twee is de uitzondering.</p></div>
     <div class="code"><div class="k">1♥ / 1♠</div><p>Belooft <b>5 of meer</b> kaarten in die kleur en 12 tot 21 punten. Met twee 5-kaarten open je de hoogste.</p></div>
@@ -879,9 +901,26 @@ h3{font-size:19px;margin-bottom:4px}
     <div class="code"><div class="k">1SA</div><p><b>15 tot 17 punten, evenwichtig</b> (4-3-3-3, 4-4-3-2 of 5-3-3-2 met een lage 5-kaart). Heb je 20 of 21 punten en ben je evenwichtig, dan open je 2SA.</p></div>
     <div class="code"><div class="k">2♣ sterk</div><p>Dit bod zegt niets over je klaveren. Het belooft <b>22 punten of meer</b>. Partner mag niet passen.</p></div>
     <div class="code"><div class="k">2♥ / 2♠ zwak</div><p>Dit heet een zwakke twee: <b>6 tot 10 punten</b> en een goede <b>6-kaart</b> in die kleur. Je maakt het de tegenstanders zo lastig om te bieden.</p></div>
+    <h3 class="deel">Antwoord op 1♥ of 1♠</h3>
+    <div class="code"><div class="k">Verhogen</div><p>Met <b>drie kaarten of meer</b> in de kleur van partner heb je samen minstens acht troeven. Bied 2 met 6 tot 9 punten, 3 met 10 tot 12 en 4 met 13 tot 15.</p></div>
+    <div class="code"><div class="k">Nieuwe kleur</div><p>Op 1-hoogte vanaf <b>6 punten</b> met vier kaarten. Op 2-hoogte vanaf <b>10 punten</b>. Partner mag niet passen, want jij kunt nog veel sterker zijn.</p></div>
+    <div class="code"><div class="k">1SA / 2SA / 3SA</div><p>Geen steun en geen kleur om te noemen. <b>1SA is 6 tot 9</b> punten, 2SA is 11 of 12 en evenwichtig, 3SA is 13 tot 15 en evenwichtig. Met minder dan 6 punten pas je.</p></div>
+    <h3 class="deel">Antwoord op 1♣, 1♦ of een 2-opening</h3>
+    <div class="code"><div class="k">Hoge kleur eerst</div><p>Na 1♣ of 1♦ zoek je eerst een hoge kleur. Met <b>vier harten of schoppen</b> en 6 punten bied je die. Heb je ze allebei met vier, dan bied je harten. Met vijf en vijf bied je schoppen.</p></div>
+    <div class="code"><div class="k">Na 2♣</div><p>Je mag niet passen. <b>2♦ is een wachtbod</b>: partner vertelt daarna wat voor hand het is.</p></div>
+    <div class="code"><div class="k">Na 2♥ of 2♠</div><p>Partner is zwak. Met drie kaarten steun ga je naar 3, alleen om te storen. Vanaf <b>16 punten</b> bied je de manche. Anders pas je.</p></div>
+    <h3 class="deel">Verder bieden</h3>
+    <div class="code"><div class="k">De som</div><p>Tel je eigen punten op bij wat partner belooft. Samen ongeveer <b>25 punten</b> is genoeg voor de manche. Kan het net wel of net niet, dan nodig je uit. Kan het niet, dan stop je zo laag mogelijk.</p></div>
+    <div class="code"><div class="k">Tweede bod van de openaar</div><p><b>12 tot 15 punten</b>: bied zo laag mogelijk. <b>16 tot 18</b>: spring een trede, dat is een uitnodiging. <b>19 of meer</b>: bied zelf de manche.</p></div>
+    <div class="code"><div class="k">Wat je dan biedt</div><p>Steun partner met vier kaarten in een hoge kleur. Je eigen kleur nog eens noemen belooft er <b>zes</b>. Een tweede kleur belooft er vier. <b>1SA is 12 tot 14</b> en evenwichtig, 2SA is 18 of 19.</p></div>
+    <div class="code"><div class="k">Uitnodiging</div><p>3♥, 3♠ of 2SA vraagt: <b>zit je hoog of laag</b> in wat je beloofde? Zit je hoog, dan bied je de manche. Zit je laag, dan pas je.</p></div>
+    <div class="code"><div class="k">Stoppen</div><p>Met een zwakke hand kies je de beste kleur. Noemde partner er twee, tel dan in welke jullie samen de meeste kaarten hebben. <b>Terug naar de eerste kleur</b> belooft niets extra.</p></div>
+    <div class="code"><div class="k">3SA of 4♥ / 4♠</div><p>Hebben jullie samen <b>acht kaarten in een hoge kleur</b>, kies dan die kleur als troef. Anders wordt het meestal 3SA.</p></div>
+    <h3 class="deel">Na 1SA en azen vragen</h3>
     <div class="code"><div class="k">Stayman 2♣</div><p>Je partner opende 1SA. Met 2♣ vraag je: <b>heb jij vier harten of vier schoppen?</b> Antwoord 2♦ is nee, 2♥ is vier harten, en 2♠ is vier schoppen maar geen vier harten. Dit doe je vanaf 8 punten.</p></div>
     <div class="code"><div class="k">Jacoby 2♦ / 2♥</div><p>Je partner opende 1SA. Met 2♦ zeg je: <b>ik heb minstens vijf harten</b>. Met 2♥ zeg je: <b>ik heb minstens vijf schoppen</b>. Je partner biedt dan die kleur. Dit heet een transfer. Het mag met elk aantal punten, ook met 0.</p></div>
     <div class="code"><div class="k">Azen vragen 4SA</div><p>Blackwood: 5♣ = 0 of 4 azen, 5♦ = 1, 5♥ = 2, 5♠ = 3. Veel clubs tellen ook de troefheer mee. Hier oefen je de eenvoudige versie.</p></div>
+    <div class="code"><div class="k">Na 2SA</div><p>Stayman en Jacoby werken net zo, maar een trede hoger: <b>3♣</b> vraagt naar een hoge vierkaart, <b>3♦</b> belooft vijf harten en <b>3♥</b> belooft vijf schoppen.</p></div>
   </div>
   <p class="note">Niet iedereen heeft dezelfde afspraken. Speel je met een vaste partner, volg dan wat jullie samen afspreken.</p>
 </div></section></template>
@@ -2661,7 +2700,6 @@ const rk=r=>RK[r]||String(r);
 const $=id=>document.getElementById(id);
 const sy=s=>`<span class="${CLS[s]}">${SYM[s]}</span>`;
 const fmt=b=>b.replace(/♠/g,sy('s')).replace(/♥/g,sy('h')).replace(/♦/g,sy('d')).replace(/♣/g,sy('c'));
-function deal(){const d=[];SUITS.forEach(s=>{for(let r=2;r<=14;r++)d.push({s,r})});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d.slice(0,13)}
 function info(h){const L={s:0,h:0,d:0,c:0};let p=0,a=0;h.forEach(c=>{L[c.s]++;if(c.r>10)p+=c.r-10;if(c.r===14)a++});const sh=Object.values(L).sort((x,y)=>y-x);const bal=['4333','4432','5332'].includes(sh.join(''));return {L,p,a,bal,shape:sh.join('-')}}
 
 /* rule engines: each returns {bid, why} or null when the hand is not usable for this drill */
@@ -2678,11 +2716,11 @@ function opening(h){const I=info(h),{L,p}=I;const pts=`Je hebt ${p} punten en je
   return{bid:'Pas',why:`${pts} Minder dan 12 punten en geen zes harten of schoppen voor een zwakke twee: je past.`};
 }
 function respond1NT(h){const I=info(h),{L,p}=I;if(p>15||(L.s>=5&&L.h>=5))return null;const pts=`Je hebt ${p} punten en je kaarten zijn verdeeld als ${I.shape}.`;
-  if(L.h>=5)return{bid:'2♦',why:`${pts} Met 5 of meer harten bied je 2♦: Jacoby transfer. Je partner biedt dan 2♥. Zo wordt hij de leider, en blijven zijn sterke kaarten verborgen.`};
+  if(L.h>=5)return{bid:'2♦',why:`${pts} Met 5 of meer harten bied je 2♦: Jacoby transfer. Je partner biedt dan 2♥. Zo speelt de sterke hand het spel, en blijven die kaarten verborgen.`};
   if(L.s>=5)return{bid:'2♥',why:`${pts} Met 5 of meer schoppen bied je 2♥: Jacoby transfer. Partner biedt dan 2♠.`};
   if((L.h===4||L.s===4)&&p>=8)return{bid:'2♣',why:`${pts} Je hebt vier kaarten in een hoge kleur en minstens 8 punten. Met Stayman, 2♣, vraag je of je partner ook vier kaarten in die kleur heeft.`};
   if(p<=7)return{bid:'Pas',why:`${pts} Samen haal je hooguit 24 punten, te weinig voor de manche. Pas.`};
-  if(p<=9)return{bid:'2SA',why:`${pts} Met 8 of 9 punten bied je 2SA: een uitnodiging. Heeft je partner 17 punten, dan biedt hij 3SA. Heeft hij er 15, dan past hij.`};
+  if(p<=9)return{bid:'2SA',why:`${pts} Met 8 of 9 punten bied je 2SA: een uitnodiging. Heeft je partner 17 punten, dan wordt het 3SA. Met 15 past partner.`};
   return{bid:'3SA',why:`${pts} Met 10 tot 15 punten zitten jullie samen op 25 of meer: meteen 3SA.`};
 }
 function rebid1NT(h,pb){const I=info(h),{L,p}=I;if(!(I.bal&&p>=15&&p<=17&&L.s<5&&L.h<5))return null;
@@ -2694,53 +2732,320 @@ function rebid1NT(h,pb){const I=info(h),{L,p}=I;if(!(I.bal&&p>=15&&p<=17&&L.s<5&
 }
 function aces(h){const a=info(h).a;const b=['5♣','5♦','5♥','5♠','5♣'][a];return{bid:b,why:`Je hebt ${a} ${a===1?'aas':'azen'}. In Blackwood antwoord je met ${b}: 5♣ = 0 of 4, 5♦ = 1, 5♥ = 2, 5♠ = 3.`}}
 
+/* De biedregels. Een bieding is een rij biedingen van jou en je partner, vanaf het openingsbod; de tegenstanders passen.
+   Elke regel geeft {bid, why}, of null als de hand een lastig randgeval is: zo'n hand komt niet voorbij. */
+const TK={s:'♠',h:'♥',d:'♦',c:'♣'},VAN={'♠':'s','♥':'h','♦':'d','♣':'c'},HOOG={'♠':1,'♥':1},RANG=['♣','♦','♥','♠','SA'];
+const hoogte=b=>+b[0],soort=b=>b.slice(1),waarde=b=>b==='Pas'?-1:hoogte(b)*5+RANG.indexOf(soort(b));
+const pt=p=>`${p} ${p===1?'punt':'punten'}`,tot=(a,b)=>b>=30?`${a} of meer`:a===b?`${a}`:b===a+1?`${a} of ${b}`:`${a} tot ${b}`;
+const krtn=(n,s)=>`${n} ${NAME[s]}`,heb=I=>`Je hebt ${pt(I.p)} en je kaarten zijn verdeeld als ${I.shape}.`;
+// Een kleur is gedekt met het aas, de heer met één kaart erbij, de vrouw met twee of de boer met drie
+const gedekt=(h,s)=>{const c=h.filter(x=>x.s===s);return c.some(x=>x.r>10&&c.length>=15-x.r)};
+
+// Wat een bod belooft: lo-hi punten, L = minimumlengte per kleur, bal = evenwichtig, inv = uitnodiging, z = in gewone taal
+function betekenis(seq){const[o,r,b,v]=seq,n=seq.length,x=seq[n-1],K=soort(x),k=VAN[K],m=(lo,hi,z,q={})=>({lo,hi,L:q.L||{},bal:!!q.bal,inv:!!q.inv,z:`${x}: ${z}`});
+ if(x==='Pas'){return n===1?m(0,11,'te weinig om te openen'):m(0,40,'verder bieden heeft geen zin')}
+ if(n===1){
+  if(o==='1SA')return m(15,17,'15 tot 17 punten, evenwichtig',{bal:1});if(o==='2SA')return m(20,21,'20 of 21 punten, evenwichtig',{bal:1});
+  if(o==='2♣')return m(22,37,'22 punten of meer, zegt niets over klaveren');
+  if(hoogte(o)===2&&HOOG[K])return m(6,10,`zwakke twee, 6 tot 10 punten met zes ${NAME[k]}`,{L:{[k]:6}});
+  if(hoogte(o)===1)return HOOG[K]?m(12,21,`12 tot 21 punten met minstens vijf ${NAME[k]}`,{L:{[k]:5}}):m(12,21,`12 tot 21 punten met minstens drie ${NAME[k]}, geen vijf harten of schoppen`,{L:{[k]:3}});
+  return null}
+ const O=soort(o),ok=VAN[O],T=o==='2SA'?5:3;
+ if(n===2){
+  if(o==='1SA'){return{'2♣':m(8,15,'Stayman, vraagt of je vier harten of vier schoppen hebt'),'2♦':m(0,15,'Jacoby, belooft minstens vijf harten',{L:{h:5}}),'2♥':m(0,15,'Jacoby, belooft minstens vijf schoppen',{L:{s:5}}),'2SA':m(8,9,'8 of 9 punten, een uitnodiging voor 3SA',{inv:1}),'3SA':m(10,15,'10 tot 15 punten, dit is het eindbod')}[r]||null}
+  if(o==='2SA')return sa2(r,T,m);
+  if(o==='2♣')return r==='2♦'?m(0,37,'een wachtbod, zegt niets over ruiten of punten'):null;
+  if(hoogte(o)===2)return K!==O?null:hoogte(r)===3?m(5,13,`minstens drie ${NAME[k]}, alleen bedoeld om te storen`,{L:{[k]:3}}):hoogte(r)===4?m(16,37,`16 punten of meer, dit is het eindbod`,{L:{[k]:2}}):null;
+  if(r==='4SA')return HOOG[O]?m(20,37,'Blackwood, vraagt hoeveel azen je hebt',{L:{[ok]:3}}):null;
+  if(K===O&&HOOG[O]&&hoogte(r)<5){const[lo,hi]=[[6,9],[10,12],[13,15]][hoogte(r)-2];return m(lo,hi,`${lo} tot ${hi} punten met minstens drie ${NAME[k]}${hoogte(r)===3?', een uitnodiging':hoogte(r)===4?', dit is het eindbod':''}`,{L:{[k]:3},inv:hoogte(r)===3})}
+  if(K===O&&hoogte(r)<4){const j=hoogte(r)===3;return m(j?10:6,j?12:9,`${j?'10 tot 12':'6 tot 9'} punten met minstens vijf ${NAME[k]}${j?', een uitnodiging':''}`,{L:{[k]:5},inv:j})}
+  if(r==='1SA')return m(6,9,`6 tot 9 punten, ${HOOG[O]?`geen drie ${NAME[ok]}`:'geen vier harten of schoppen'}`);
+  if(r==='2SA')return m(11,12,'11 of 12 punten, evenwichtig, een uitnodiging voor 3SA',{bal:1,inv:1});if(r==='3SA')return m(13,15,'13 tot 15 punten, evenwichtig',{bal:1});
+  if(hoogte(r)===1)return m(6,40,`minstens 6 punten met minstens vier ${NAME[k]}. Je mag niet passen`,{L:{[k]:4}});
+  if(hoogte(r)===2&&waarde(r)<waarde('2'+O)){const l=r==='2♥'?5:4;return m(10,40,`minstens 10 punten met minstens ${l===5?'vijf':'vier'} ${NAME[k]}. Je mag niet passen`,{L:{[k]:l}})}
+  return null}
+ if(n===3){
+  if(o==='1SA')return na1SA(r,b,m);
+  if(o==='2SA')return na2SA(r,b,20,21,m);
+  if(o==='2♣'){if(b==='2SA')return m(22,24,'22 tot 24 punten, evenwichtig',{bal:1});return hoogte(b)===2&&HOOG[K]?m(22,37,`22 punten of meer met minstens vijf ${NAME[k]}. Je mag niet passen`,{L:{[k]:5}}):null}
+  if(r==='4SA')return{'5♣':m(12,21,'0 of 4 azen'),'5♦':m(12,21,'1 aas'),'5♥':m(12,21,'2 azen'),'5♠':m(12,21,'3 azen')}[b]||null;
+  const R=soort(r),h=hoogte(r),tw=h===2&&R!==O&&R!=='SA',B=betekenis([o]).L;
+  if(b==='1SA')return m(12,14,'12 tot 14 punten, evenwichtig',{bal:1,L:B});
+  if(b==='2SA')return tw?m(12,14,'12 tot 14 punten, evenwichtig',{bal:1,L:B}):r==='1SA'?m(16,18,'16 tot 18 punten, evenwichtig, een uitnodiging voor 3SA',{bal:1,inv:1,L:B}):h===1?m(18,19,'18 of 19 punten, evenwichtig. Je mag niet passen',{bal:1,L:B}):null;
+  if(b==='3SA')return m(tw?15:r==='1SA'?18:14,21,'genoeg voor de manche, dit is het eindbod',{L:B});
+  if(K===R&&K!==O){const d=hoogte(b)-h;if(tw)return HOOG[K]?hoogte(b)===3?m(12,13,`12 of 13 punten met minstens drie ${NAME[k]}`,{L:{...B,[k]:3}}):m(14,18,`14 punten of meer met minstens drie ${NAME[k]}, dit is het eindbod`,{L:{...B,[k]:3}}):d===1?m(12,14,`12 tot 14 punten met minstens vier ${NAME[k]}`,{L:{...B,[k]:4}}):null;
+   const q=[[12,15],[16,18],[19,21]][d-1];return q?m(q[0],q[1],`${q[0]} tot ${q[1]} punten met minstens vier ${NAME[k]}${d===2?', een uitnodiging':d===3?', dit is het eindbod':''}`,{L:{...B,[k]:4},inv:d===2}):null}
+  if(K===O){const j=hoogte(b);if(R===O)return HOOG[O]?j===3?m(16,18,'16 tot 18 punten, een uitnodiging',{L:B,inv:1}):m(r[0]==='3'?14:19,21,'genoeg voor de manche, dit is het eindbod',{L:B}):null;
+   const L={...B,[k]:6};if(j===2)return m(12,tw?14:15,`12 tot ${tw?14:15} punten met minstens zes ${NAME[k]}`,{L});
+   if(j===3)return r==='2SA'?m(12,13,`12 of 13 punten met minstens zes ${NAME[k]}, partner hoort te passen`,{L}):tw?m(15,18,`15 tot 18 punten met minstens zes ${NAME[k]}. Je mag niet passen`,{L}):m(16,18,`16 tot 18 punten met minstens zes ${NAME[k]}, een uitnodiging`,{L,inv:1});
+   return m(r==='2SA'?14:r==='3SA'?12:19,21,`minstens zes ${NAME[k]}, dit is het eindbod`,{L})}
+  if(b[1]!=='S'&&waarde(b)<waarde('2'+O)||b==='1♥'||b==='1♠')return m(12,15,`een tweede kleur: 12 tot 15 punten met minstens vier ${NAME[k]}${HOOG[O]?` naast vijf ${NAME[ok]}`:''}`,{L:{...B,[k]:4}});
+  return null}
+ return null}
+function sa2(r,T,m){return{'3♣':m(T,11,'Stayman, vraagt of je vier harten of vier schoppen hebt'),'3♦':m(0,11,'Jacoby, belooft minstens vijf harten',{L:{h:5}}),'3♥':m(0,11,'Jacoby, belooft minstens vijf schoppen',{L:{s:5}}),'3SA':m(T,11,'genoeg voor de manche, dit is het eindbod')}[r]||null}
+function na1SA(r,b,m){if(r==='2♣')return{'2♦':m(15,17,'geen vier harten en geen vier schoppen'),'2♥':m(15,17,'vier harten',{L:{h:4}}),'2♠':m(15,17,'vier schoppen, geen vier harten',{L:{s:4}})}[b]||null;
+ if(r==='2♦'&&b==='2♥'||r==='2♥'&&b==='2♠')return m(15,17,'de gevraagde kleur na Jacoby, zegt verder niets');return b==='3SA'?m(17,17,'de uitnodiging is aangenomen'):null}
+function na2SA(r,b,lo,hi,m){if(r==='3♣')return{'3♦':m(lo,hi,'geen vier harten en geen vier schoppen'),'3♥':m(lo,hi,'vier harten',{L:{h:4}}),'3♠':m(lo,hi,'vier schoppen, geen vier harten',{L:{s:4}})}[b]||null;
+ return r==='3♦'&&b==='3♥'||r==='3♥'&&b==='3♠'?m(lo,hi,'de gevraagde kleur na Jacoby, zegt verder niets'):null}
+
+// Samen 25 punten is de manche. Nodigde partner uit, dan is het ja of nee; anders mag je zelf uitnodigen
+function keuze(p,M){const mid=(M.lo+M.hi)/2;if(M.inv)return p+mid>=25?'manche':'stop';return p+M.lo>=25?'manche':p+M.hi>=25?'inv':'stop'}
+const som=(p,M)=>`Je hebt ${pt(p)} en partner belooft er ${tot(M.lo,M.hi)}, samen dus ${M.hi>=30?`minstens ${p+M.lo}`:tot(p+M.lo,p+M.hi)}.`;
+const DOEL='Voor de manche heb je samen ongeveer 25 punten nodig.';
+
+function antwoordKleur(h,o){const I=info(h),{L,p}=I,O=soort(o),k=VAN[O],w=heb(I),A=(bid,t)=>({bid,why:`${w} ${t}`});
+ if(p<=5)return A('Pas',`Partner opent vanaf 12 punten. Met minder dan 6 punten pas je.`);
+ if(HOOG[O]){
+  if(L[k]>=3){const f=`Partner heeft minstens vijf ${NAME[k]} en jij hebt er ${L[k]}: samen minstens ${5+L[k]}, een mooie troefkleur.`;
+   if(p<=9)return A('2'+O,`${f} Met 6 tot 9 punten verhoog je naar 2${O}.`);if(p<=12)return A('3'+O,`${f} Met 10 tot 12 punten nodig je uit met 3${O}.`);
+   if(p<=15)return A('4'+O,`${f} Met 13 tot 15 punten zijn jullie samen op minstens 25: meteen de manche, 4${O}.`);
+   return p>=20?A('4SA',`${f} Samen hebben jullie minstens ${p+12} punten: bijna alle slagen zijn voor jullie. Vraag eerst met 4SA hoeveel azen partner heeft.`):null}
+  if(p>=16)return null;const g=`Je hebt geen drie ${NAME[k]}.`;
+  if(O==='♥'&&L.s>=4){if(p>=13&&(L.c>L.s||L.d>L.s))return null;return A('1♠',`${g} Wel ${L.s} schoppen: die noem je op 1-hoogte vanaf 6 punten.`)}
+  if(p<=9)return A('1SA',`${g} Een nieuwe kleur op 2-hoogte belooft minstens 10 punten, en die heb je niet. Met 6 tot 9 punten bied je dan 1SA, ook als je niet evenwichtig bent.`);
+  if(O==='♠'&&L.h>=5){if(L.c>L.h||L.d>L.h)return null;return A('2♥',`${g} Met minstens 10 punten en vijf harten bied je 2♥.`)}
+  if(I.bal&&!(O==='♠'&&L.h===4)&&p>=11)return p<=12?A('2SA',`${g} Evenwichtig met 11 of 12 punten: 2SA, een uitnodiging voor 3SA.`):A('3SA',`${g} Evenwichtig met 13 tot 15 punten: samen minstens 25, dus 3SA.`);
+  const m=L.d>L.c?'d':L.c>L.d?'c':L.c>=5?'d':'c';return L[m]>=4?A('2'+TK[m],`${g} Met minstens 10 punten noem je je langste andere kleur op 2-hoogte: ${krtn(L[m],m)}, dus 2${TK[m]}.`):null}
+ if(L.s>=4||L.h>=4){const s=L.s>L.h||L.s===L.h&&L.s>=5?'s':'h';if(p>=13&&L[s]<Math.max(L.c,L.d))return null;
+  return A('1'+TK[s],`Zoek eerst een hoge kleur. Je hebt ${krtn(L[s],s)}, dus bied je 1${TK[s]}. Dat mag vanaf 6 punten.${L.s===4&&L.h===4?' Met vier harten en vier schoppen bied je eerst harten.':L.s===L.h?' Met twee even lange 5-kaarten bied je eerst schoppen.':''}`)}
+ const g='Je hebt geen vier harten of schoppen.';if(p>=16)return null;
+ if(O==='♣'&&L.d>=5&&!I.bal&&L.d>=L.c)return A('1♦',`${g} Je langste kleur is ruiten, dus bied je 1♦. Dat mag vanaf 6 punten.`);
+ if(!I.bal&&L[k]>=5&&p<=12)return p<=9?A('2'+O,`${g} Wel ${krtn(L[k],k)}, de kleur van partner. Met 6 tot 9 punten verhoog je naar 2${O}.`):A('3'+O,`${g} Wel ${krtn(L[k],k)}, de kleur van partner. Met 10 tot 12 punten nodig je uit met 3${O}.`);
+ if(p<=9)return A('1SA',`${g} Met 6 tot 9 punten bied je 1SA.`);
+ if(I.bal&&p>=11)return p<=12?A('2SA',`${g} Evenwichtig met 11 of 12 punten: 2SA, een uitnodiging.`):A('3SA',`${g} Evenwichtig met 13 tot 15 punten: samen minstens 25, dus 3SA.`);
+ if(O==='♣'&&L.d>=4&&L.d>=L.c)return A('1♦',`${g} Met ${krtn(L.d,'d')} bied je 1♦. Zo vertel je iets en blijft het bieden laag.`);
+ if(O==='♦'&&L.c>=4&&L.c>=L.d)return A('2♣',`${g} Met minstens 10 punten noem je je andere lange kleur: ${krtn(L.c,'c')}, dus 2♣.`);
+ return null}
+function antwoord2SA(h,T,max,vr){const I=info(h),{L,p}=I,w=heb(I),A=(bid,t)=>({bid,why:`${w} ${t}`});if(p>max||L.s>=5&&L.h>=5)return null;
+ if(L.h>=5)return A('3♦',`Met vijf harten of meer bied je 3♦, Jacoby. Partner biedt dan 3♥. Het werkt net als na 1SA, maar een trede hoger.`);
+ if(L.s>=5)return A('3♥',`Met vijf schoppen of meer bied je 3♥, Jacoby. Partner biedt dan 3♠. Het werkt net als na 1SA, maar een trede hoger.`);
+ if(p<T)return A('Pas',`Partner heeft hooguit ${vr}. Met minder dan ${T} punten halen jullie de manche niet, dus je past.`);
+ if(L.h===4||L.s===4)return A('3♣',`Je hebt genoeg voor de manche en vier kaarten in een hoge kleur. Met 3♣, Stayman, vraag je of partner die kleur ook heeft.`);
+ return A('3SA',`Partner heeft ${T===5?'20 of 21':'22 tot 24'} punten, dus samen zit je op ongeveer 25 of meer. Zonder vier harten of schoppen bied je meteen 3SA.`)}
+function antwoord(h,o){const I=info(h),{L,p}=I,w=heb(I);
+ if(o==='1SA')return respond1NT(h);if(o==='2SA')return antwoord2SA(h,5,11,21);
+ if(o==='2♣')return{bid:'2♦',why:`${w} Partner heeft 22 punten of meer, dus je mag niet passen, ook niet met 0 punten. Met 2♦ wacht je af. Partner vertelt nu wat voor hand het is.`};
+ if(hoogte(o)===1)return antwoordKleur(h,o);
+ const k=VAN[soort(o)],O=soort(o),n=NAME[k];
+ if(p>=16)return L[k]>=2?{bid:'4'+O,why:`${w} Partner heeft zes ${n} en 6 tot 10 punten. Jullie hebben samen minstens ${6+L[k]} troeven en met 16 punten of meer haal je de manche: 4${O}.`}:null;
+ if(L[k]>=3)return p>=5&&p<=13?{bid:'3'+O,why:`${w} Partner heeft zes ${n}, samen dus ${6+L[k]}. Je bent te zwak voor de manche, maar met 3${O} maak je het de tegenstanders nog lastiger. Partner hoort daarna te passen.`}:null;
+ return{bid:'Pas',why:`${w} Partner heeft hooguit 10 punten en al gezegd wat er te zeggen viel. Zonder drie ${n} en met minder dan 16 punten pas je.`}}
+
+// Het tweede bod van de openaar
+function herbod(h,o,r){const I=info(h),{L,p}=I,O=soort(o),k=VAN[O],R=soort(r),x=VAN[R],M=betekenis([o,r]);if(!M)return null;const w=heb(I),A=(bid,t)=>({bid,why:t.startsWith(`Je hebt ${pt(p)}`)?t:`${w} ${t}`});
+ if(o==='1SA'){
+  if(r==='2SA')return p===16?null:p===17?A('3SA','Partner nodigt uit met 8 of 9 punten. Jij hebt het maximum, dus je neemt aan: 3SA.'):A('Pas','Partner nodigt uit met 8 of 9 punten. Jij hebt het minimum, dus je past.');
+  if(r==='3SA')return A('Pas','Partner kent jouw hand precies en kiest het eindbod. Je past.');return rebid1NT(h,r)}
+ if(o==='2SA')return herbod2SA(h,r);
+ if(o==='2♣'){if(I.bal)return p<=24?A('2SA','Evenwichtig met 22 tot 24 punten: na 2♣ en 2♦ bied je 2SA. Je partner weet nu precies wat je hebt.'):null;
+  if(L.s>=5||L.h>=5){const s=L.s>=L.h?'s':'h';return A('2'+TK[s],`Nu laat je je echte kleur zien: minstens vijf ${NAME[s]}, dus 2${TK[s]}. Partner mag nog niet passen.`)}return null}
+ if(hoogte(o)===2)return A('Pas',r[0]==='3'?`Partner steunt om te storen, het is geen uitnodiging. Je hebt met 2${O} alles al verteld, dus je past.`:`Partner kiest het eindbod. Je past.`);
+ if(r==='4SA'){return{...aces(h)}}
+ if(R===O&&HOOG[O]){if(r[0]==='4')return p>=18?null:A('Pas',`Partner heeft 13 tot 15 punten en biedt meteen de manche. Samen is het te weinig voor nog meer, dus je past.`);
+  const q=keuze(p,M),s=`${som(p,M)} ${DOEL}`;return{bid:q==='manche'?'4'+O:q==='inv'?'3'+O:'Pas',why:`${s} ${M.inv?q==='manche'?`Je neemt de uitnodiging aan: 4${O}.`:'Dat haal je waarschijnlijk niet, dus je past op de uitnodiging.':q==='manche'?`Die heb je altijd: 4${O}.`:q==='inv'?`Dat hangt af van partner. Met 3${O} vraag je om 4${O} te bieden met een goede hand.`:'Dat haal je niet, dus je past.'}`}}
+ if(r==='3SA'){if(p>=18)return null;return HOOG[O]&&L[k]>=6?A('4'+O,`Partner is evenwichtig en heeft dus minstens twee ${NAME[k]}. Met jouw ${L[k]} erbij is dat genoeg voor troef: 4${O} is veiliger dan 3SA.`):A('Pas','Partner biedt met 13 tot 15 punten meteen de manche. Je hebt niets bijzonders te melden, dus je past.')}
+ if(r==='2SA'){const g=p>=14;if(p>=20)return null;if(HOOG[O]&&L[k]>=6)return g?A('4'+O,`${som(p,M)} Genoeg voor de manche. Partner heeft minstens twee ${NAME[k]}, met jouw ${L[k]} erbij is dat genoeg voor troef: 4${O}.`):A('3'+O,`${som(p,M)} Te weinig voor de manche. Met ${krtn(L[k],k)} speel je liever met troef: 3${O}. Partner hoort te passen.`);
+  if(!I.bal&&!HOOG[O])return null;return g?A('3SA',`${som(p,M)} Je neemt de uitnodiging aan: 3SA.`):A('Pas',`${som(p,M)} ${DOEL} Dat is te krap, dus je past.`)}
+ if(r==='1SA'){
+  if(L[k]>=6)return zes();
+  if(I.bal){const q=keuze(p,M);if(!HOOG[O]&&p>=18)return p===18?null:A('3SA',`${som(p,M)} Genoeg voor de manche: 3SA.`);
+   return q==='stop'?A('Pas',`${som(p,M)} ${DOEL} Dat haal je niet. Je bent evenwichtig, dus 1SA is een prima eindbod.`):q==='inv'?A('2SA',`${som(p,M)} Misschien genoeg voor de manche: met 2SA nodig je uit.`):A('3SA',`${som(p,M)} Genoeg voor de manche: 3SA.`)}
+  return tweede()}
+ if(R===O){if(p<=(M.inv?13:15))return A('Pas',`${som(p,M)} ${M.inv?DOEL+' Dat is te krap, dus je past op de uitnodiging.':DOEL+' Dat haal je niet, dus je past.'}`);return I.bal&&(M.inv||p===19)?A('3SA',`${som(p,M)} Genoeg voor de manche. Met een lage kleur kies je dan meestal 3SA: daar heb je maar negen slagen voor nodig, voor 5${O} zijn het er elf.`):null}
+ // partner noemde een nieuwe kleur
+ if(hoogte(r)===1){
+  const nodig=4;if(L[x]>=nodig){if(!HOOG[R])return p<=15&&L.h<4&&L.s<4?A('2♦',`Partner heeft minstens vier ruiten en jij ook. Met 12 tot 15 punten verhoog je naar 2♦.`):hogeKleur();
+   const j=p<=15?2:p<=18?3:4;return A(j+R,`Partner heeft minstens vier ${NAME[x]} en jij hebt er ${L[x]}: samen minstens acht, dus dat wordt troef. ${j===2?'Met 12 tot 15 punten verhoog je zo laag mogelijk':j===3?'Met 16 tot 18 punten verhoog je een trede extra, een uitnodiging':'Met 19 punten of meer bied je meteen de manche'}: ${j}${R}.`)}
+  if(!HOOG[O]&&hogeKleur1())return hogeKleur();
+  if(I.bal)return p<=14?A('1SA',`Je hebt geen vier ${NAME[x]}${HOOG[O]?'':' en geen andere hoge 4-kaart'}. Evenwichtig met 12 tot 14 punten: 1SA. Voor een opening van 1SA was je te zwak.`):p>=18&&p<=19?A('2SA',`Je hebt geen vier ${NAME[x]}. Evenwichtig met 18 of 19 punten: 2SA. Voor een opening van 1SA was je te sterk.`):null;
+  if(L[k]>=6)return zes();return tweede()}
+ // nieuwe kleur op 2-hoogte
+ if(p>=20)return null;
+ if(R==='♥'&&L.h>=3)return p>=19?null:p<=13?A('3♥',`Partner heeft minstens vijf harten en jij hebt er ${L.h}: samen minstens acht. Met 12 of 13 punten verhoog je naar 3♥.`):A('4♥',`Partner heeft minstens vijf harten en jij hebt er ${L.h}: samen minstens acht. Met 14 punten of meer tegenover minstens 10 bied je de manche: 4♥.`);
+ if(O==='♠'&&L.h>=4)return p<=15?A('2♥',`Je hebt naast je schoppen ook ${krtn(L.h,'h')}. Met 2♥ laat je die zien.`):null;
+ if(L[k]>=6)return p<=14?A('2'+O,`Je hebt ${krtn(L[k],k)}. Je eigen kleur nog eens noemen belooft er zes. Met 12 tot 14 punten doe je dat zo laag mogelijk: 2${O}.`):p<=18&&HOOG[O]?A('3'+O,`Je hebt ${krtn(L[k],k)}. Je eigen kleur nog eens noemen belooft er zes. Met 15 punten of meer spring je naar 3${O}: samen is er genoeg voor de manche.`):null;
+ if(I.bal&&(L[x]<4||p>=15))return p<=14?A('2SA','Evenwichtig met 12 tot 14 punten: 2SA.'):A('3SA',`${som(p,M)} Evenwichtig en genoeg voor de manche: 3SA.`);
+ if(L[x]>=4)return p<=14?A('3'+R,`Partner heeft minstens vier ${NAME[x]} en jij hebt er ${L[x]}. Met 12 tot 14 punten verhoog je naar 3${R}.`):null;
+ return tweede();
+ function hogeKleur1(){return R==='♦'?L.h>=4||L.s>=4:R==='♥'&&L.s>=4}
+ function hogeKleur(){const s=R==='♦'&&L.h>=4?'h':L.s>=4?'s':null;if(!s||p>15)return null;return A('1'+TK[s],`Je hebt ${krtn(L[s],s)}. Een hoge 4-kaart noem je op 1-hoogte: 1${TK[s]}. Misschien heeft partner er ook vier.`)}
+ function zes(){const j=p<=15?2:p<=18?3:4;if(j===4&&!HOOG[O])return null;return A(j+O,`Je hebt ${krtn(L[k],k)}. Je eigen kleur nog eens noemen belooft er zes. ${j===2?'Met 12 tot 15 punten doe je dat zo laag mogelijk':j===3?'Met 16 tot 18 punten spring je een trede, een uitnodiging':'Met 19 punten of meer bied je zelf de manche'}: ${j}${O}.`)}
+ // tweede kleur van minstens vier, lager dan de eerste
+ function tweede(){if(p>15)return null;const c=['h','d','c'].filter(s=>s!==k&&s!==x&&L[s]>=4&&waarde('2'+TK[s])<waarde('2'+O)&&waarde('2'+TK[s])>waarde(r)).sort((a,b)=>L[b]-L[a])[0];if(!c||L[k]<(HOOG[O]?5:4)||HOOG[TK[c]]&&!HOOG[O])return null;
+  return A('2'+TK[c],`Je hebt naast ${NAME[k]} ook ${krtn(L[c],c)}. Met 2${TK[c]} laat je je tweede kleur zien. Partner mag kiezen welke van de twee het wordt.`)}}
+function herbod2SA(h,r){const L=info(h).L,A=(bid,why)=>({bid,why});
+ if(r==='3SA')return A('Pas','Partner kent jouw hand precies en kiest het eindbod. Je past.');
+ if(r==='3♦')return A('3♥','De 3♦ van je partner is Jacoby: minstens vijf harten. Jij biedt 3♥, ook als je er zelf weinig hebt.');
+ if(r==='3♥')return A('3♠','De 3♥ van je partner is Jacoby: minstens vijf schoppen. Jij biedt 3♠, ook als je er zelf weinig hebt.');
+ return L.h>=4?A('3♥',`Stayman vraagt of je vier harten of vier schoppen hebt. Jij hebt ${krtn(L.h,'h')}, dus 3♥.`):L.s>=4?A('3♠',`Stayman vraagt of je vier harten of vier schoppen hebt. Geen vier harten, wel ${krtn(L.s,'s')}: 3♠.`):A('3♦','Stayman vraagt of je vier harten of vier schoppen hebt. Je hebt ze niet, dus 3♦.')}
+
+// Het tweede bod van de antwoorder
+function vervolg(h,seq){const[o,r,b]=seq,I=info(h),{L,p}=I,O=soort(o),R=soort(r),B=soort(b),x=VAN[R],nu=waarde(b),M=betekenis(seq);if(!M)return null;const w=som(p,M),A=(bid,t)=>({bid,why:`${w} ${t}`});
+ if(o==='1SA'||o==='2SA')return naSA(h,o,r,b);
+ if(o==='2♣'){const k=VAN[B];if(b==='2SA')return antwoord2SA(h,3,9,24);if(p>9)return null;return L[k]>=3?A('4'+B,`Partner heeft minstens vijf ${NAME[k]} en jij hebt er ${L[k]}. Dat is de troefkleur, en de manche zit er altijd in: 4${B}.`):A('2SA',`Je mag niet passen. Je hebt geen drie ${NAME[k]}, dus bied je 2SA en laat je partner verder beslissen.`)}
+ if(r==='4SA'){const a=I.a,hij={'5♣':0,'5♦':1,'5♥':2,'5♠':3}[b],mis=4-a-hij,t=`Jij hebt ${a} ${a===1?'aas':'azen'} en partner ${hij}, dus ${mis<=0?'jullie hebben alle azen':mis===1?'er mist er één':`er missen er ${mis}`}.`;if(mis<0)return null;
+  if(mis<=1)return{bid:'6'+O,why:`${t} Dat is goed genoeg voor klein slem, twaalf slagen: 6${O}.`};return b==='5'+O?{bid:'Pas',why:`${t} Dan is slem te gevaarlijk. ${b} is al jullie troefkleur, dus je past.`}:waarde('5'+O)>nu?{bid:'5'+O,why:`${t} Dan is slem te gevaarlijk: je stopt in 5${O}.`}:null}
+ if(waarde(b)>=waarde('3SA'))return{bid:'Pas',why:`Partner biedt de manche en kiest daarmee het eindbod. ${w} Je past.`};
+ if(p>=16)return null;
+ const lang=s=>L[s]+Math.max(M.L[s]||0,M.bal?2:0),fit=['s','h'].filter(s=>lang(s)>=8&&(M.L[s]||M.bal)).sort((a,c)=>lang(c)-lang(a))[0],eigen=HOOG[R]?x:null,zes=eigen&&L[eigen]>=6;
+ const q=b==='2SA'&&hoogte(r)===1&&R!=='SA'?'manche':keuze(p,M),kan=c=>waarde(c)>nu,fT=fit&&`Samen hebben jullie minstens ${lang(fit)} ${NAME[fit]}`;
+ const dicht=M.bal||['s','h','d','c'].every(s=>[O,R,B].includes(TK[s])||gedekt(h,s));
+ if(q==='manche'){if(fit)return A('4'+TK[fit],`Genoeg voor de manche. ${fT}: 4${TK[fit]}.`);
+  if(eigen&&L[eigen]>=5||!dicht)return null;return A('3SA',`${M.lo>=18&&p+M.lo<25?'Dat is zo dicht bij 25 dat je altijd doorgaat.':'Genoeg voor de manche.'} Een hoge kleur met samen acht kaarten is er niet, dus wordt het 3SA.`)}
+ if(q==='inv'){const s=fit||(zes?eigen:null);if(s&&kan('3'+TK[s])&&hoogte(b)<3)return A('3'+TK[s],`Misschien genoeg voor de manche. ${fit?fT:`Je hebt zelf ${krtn(L[s],s)}`}: met 3${TK[s]} nodig je uit.`);
+  if(s&&hoogte(b)<3)return null;
+  if(kan('2SA'))return eigen&&L[eigen]>=5&&M.bal||!dicht?null:A('2SA','Misschien genoeg voor de manche. Met 2SA nodig je uit voor 3SA.');
+  if(p+(M.lo+M.hi)/2>=25)return fit?A('4'+TK[fit],`${fT} en jij bent aan de sterke kant: 4${TK[fit]}.`):eigen&&L[eigen]>=5||!dicht?null:A('3SA','Net genoeg voor de manche: 3SA.');
+  return A('Pas',`${DOEL} Dat is te krap, dus je past.`)}
+ // stoppen, in de beste kleur
+ if(fit&&hoogte(b)===1&&B===TK[fit])return A('2'+B,`Te weinig voor de manche, maar ${fT.charAt(0).toLowerCase()+fT.slice(1)}. Met 2${B} maak je dat de troefkleur.`);
+ if(M.inv)return A('Pas',`${DOEL} Dat is te krap, dus je past op de uitnodiging.`);
+ if(b==='1SA'){if(eigen&&(L[eigen]>=6||L[eigen]===5&&!I.bal))return A('2'+R,`Te weinig voor de manche. Met ${krtn(L[eigen],eigen)} speel je liever met troef: 2${R}. Partner hoort te passen.`);return A('Pas',`${DOEL} Dat haal je niet, en 1SA is een goed eindbod. Je past.`)}
+ if(B===O||B===R){return zes&&B===O&&!fit?null:A('Pas',`${DOEL} Dat haal je niet. Je past in ${b}.`)}
+ // partner liet een tweede kleur zien
+ const k=VAN[O],y=VAN[B],a=L[k]+(M.L[k]||3),c=L[y]+4;
+ if(zes)return kan('2'+R)?A('2'+R,`Te weinig voor de manche. Je hebt zelf ${krtn(L[eigen],eigen)}, dus noem je die nog eens: 2${R}.`):null;
+ if(hoogte(b)===1)return L[k]>=5?A('2'+O,`Te weinig voor de manche. Jij hebt ${krtn(L[k],k)}, de eerste kleur van partner: terug naar 2${O}.`):A('1SA','Te weinig voor de manche en geen kleur waarin jullie samen acht kaarten hebben. Met 6 tot 9 punten bied je 1SA.');
+ if(Math.max(a,c)<7)return null;
+ return c>a?A('Pas',`Te weinig voor de manche. In ${NAME[y]} hebben jullie samen minstens ${c} kaarten, in ${NAME[k]} ${a}. Je past dus in ${b}.`):A('2'+O,`Te weinig voor de manche. In ${NAME[k]} hebben jullie samen minstens ${a} kaarten, in ${NAME[y]} ${c}. Je gaat dus terug naar de eerste kleur: 2${O}. Dat belooft niets extra.`)}
+function naSA(h,o,r,b){const I=info(h),{L,p}=I,een=o==='1SA',M=betekenis([o])||{},w=`Je hebt ${pt(p)} en partner ${een?'15 tot 17':o==='2SA'?'20 of 21':'22 tot 24'}.`,A=(bid,t)=>({bid,why:`${w} ${t}`}),T=een?10:o==='2SA'?5:3,B=soort(b),k=VAN[B];
+ if(b==='3SA')return A('Pas','De manche is bereikt. Je past.');
+ if(r===(een?'2♣':'3♣')){const fit=k!=='d'&&L[k]>=4;
+  if(p>=T)return fit?A('4'+B,`Je hebt ook vier ${NAME[k]}: samen acht troeven. Genoeg voor de manche, dus 4${B}.`):A('3SA',`${k==='d'?'Partner heeft geen hoge 4-kaart':`Je hebt geen vier ${NAME[k]}`}. Genoeg voor de manche, dus 3SA.`);
+  return fit?A('3'+B,`Je hebt ook vier ${NAME[k]}: samen acht troeven. Met 8 of 9 punten nodig je uit: 3${B}.`):A('2SA',`${k==='d'?'Partner heeft geen hoge 4-kaart':`Je hebt geen vier ${NAME[k]}`}. Met 8 of 9 punten nodig je uit: 2SA.`)}
+ const n=L[k],kort=Math.min(...Object.values(L))<2;
+ if(p<(een?8:T))return A('Pas',`Te weinig voor de manche. ${b} is met jouw ${krtn(n,k)} een goed eindbod, dus je past.`);
+ if(n===5&&kort)return null;
+ if(p<T)return n>=6?A('3'+B,`Je hebt ${krtn(n,k)}, dus samen minstens acht. Met 8 of 9 punten nodig je uit: 3${B}.`):A('2SA',`Met 2♦ of 2♥ beloofde je al vijf ${NAME[k]}. Met 8 of 9 punten nodig je nu uit: 2SA. Partner kiest.`);
+ return n>=6?A('4'+B,`Je hebt ${krtn(n,k)}, dus samen minstens acht. Genoeg voor de manche: 4${B}.`):A('3SA',`Genoeg voor de manche. Je beloofde al vijf ${NAME[k]}, dus met 3SA laat je partner kiezen: 3SA met twee ${NAME[k]}, 4${B} met drie.`)}
+// Het derde bod van de openaar
+function slot(h,seq){const[o,r,b,v]=seq,I=info(h),{L,p}=I,V=soort(v),B=soort(b),A=(bid,why)=>({bid,why});
+ const sa=o==='1SA'||o==='2SA'||o==='2♣'&&b==='2SA';
+ if(sa){if(o==='2♣')return herbod2SA(h,v);
+  const jac=r[1]==='♦'||r[1]==='♥',k=VAN[B],in_=v==='2SA'||v[0]==='3'&&v!=='3SA';if(in_&&p===16)return null;
+  if(!in_&&v!=='3SA')return A('Pas','Partner kiest het eindbod. Je past.');
+  const ja=p===17,t=in_?`Partner nodigt uit met 8 of 9 punten en jij hebt er ${p}: ${ja?'het maximum, dus je neemt aan':'het minimum, dus je neemt niet aan'}.`:'De manche is bereikt.';
+  if(V!=='SA')return A(ja?'4'+V:'Pas',`${t} ${ja?`4${V}.`:'Je past.'}`);
+  const f=jac?L[k]>=3?k:null:B==='♥'&&L.s>=4?'s':null;
+  if(f){const S=TK[f],e=jac?`Partner heeft vijf ${NAME[f]} en jij hebt er ${L[f]}`:'Partner vroeg met Stayman naar een hoge 4-kaart en heeft geen harten, dus wel vier schoppen, net als jij';return A((in_&&!ja?'3':'4')+S,`${t} ${e}: samen minstens acht, dus speel je liever met troef. ${(in_&&!ja?'3':'4')+S}.`)}
+  return in_&&ja?A('3SA',`${t} 3SA.`):A('Pas',`${t} ${jac?`Je hebt maar twee ${NAME[k]}, dus`:'Er is geen hoge kleur met samen acht kaarten, dus'} je past.`)}
+ if(o==='2♣'){const k=VAN[B];if(v!=='2SA')return A('Pas','De manche is bereikt. Je past.');return L[k]>=6?A('4'+B,`Partner heeft geen drie ${NAME[k]}, maar jij hebt er zelf ${L[k]}: 4${B}.`):I.bal||Math.min(...Object.values(L))>=2?A('3SA',`Partner heeft geen drie ${NAME[k]}. Met een vlakke hand kies je 3SA.`):null}
+ if(r==='4SA')return A('Pas','Partner vroeg naar de azen en kiest daarna het eindbod. Je past.');
+ if(waarde(v)>=waarde('3SA'))return A('Pas','De manche is bereikt. Je past.');
+ const M=betekenis(seq.slice(0,3));if(v==='2SA'||v[0]==='3'){const lo=Math.max(25-M.hi,betekenis([o,r]).lo),hi=24-M.lo,s=som(p,{lo,hi}),ja=p+(lo+hi)/2>=25,d=V==='SA'?'3SA':'4'+V;return A(ja?d:'Pas',`Partner nodigt uit. ${s} ${ja?`Je neemt aan: ${d}.`:`${DOEL} Dat is te krap, dus je past.`}`)}
+ return A('Pas',V===soort(o)&&V!==B?`Partner kiest je eerste kleur, met een zwakke hand. Je hebt alles al verteld, dus je past.`:`Partner laat zien dat er niet genoeg is voor de manche. Je past.`)}
+function advies(h,seq){let a;switch(seq.length){case 0:a=opening(h);break;case 1:a=antwoord(h,seq[0]);break;case 2:a=herbod(h,seq[0],seq[1]);break;case 3:a=vervolg(h,seq);break;case 4:a=slot(h,seq);break;
+  default:if(seq[0]==='2♣'&&seq[2]==='2SA'){a=seq.length===5?naSA(h,'2♣',seq[3],seq[4]):seq.length===6?slot(h,['2SA',seq[3],seq[4],seq[5]]):{bid:'Pas',why:'Het eindbod is gekozen. Je past.'}}else a={bid:'Pas',why:'Het eindbod is gekozen. Je past.'}}
+ return a&&(a.bid==='Pas'||!seq.length||waarde(a.bid)>waarde(seq[seq.length-1]))?a:null}
+const zegt=seq=>{const n=seq.length;if(!n)return'';if(seq[0]==='2♣'&&seq[2]==='2SA'&&n>3){const s=seq[n-1],m=(lo,hi,z)=>({z:`${s}: ${z}`}),q=n===4?sa2(s,3,m):n===5?na2SA(seq[3],s,22,24,m):null;return q?q.z:`${s}: ${s==='Pas'?'verder bieden heeft geen zin':'dit is het eindbod'}`}
+ if(n<=3){const b=betekenis(seq);return b?b.z:''}
+ const s=seq[n-1],V=soort(s),B=soort(seq[2]);if(s==='Pas')return'Pas: verder bieden heeft geen zin';if(waarde(s)>=waarde('3SA'))return`${s}: dit is het eindbod${n===4&&s==='3SA'&&(seq[0]==='1SA'||seq[0]==='2SA')&&/[♦♥]/.test(seq[1])?', tenzij je drie kaarten in de kleur van partner hebt':''}`;
+ if(n===4&&seq[0]==='2♣')return`${s}: geen steun voor je kleur. Je mag niet passen`;if(n===4&&(s==='2SA'||s[0]==='3'))return`${s}: een uitnodiging voor de manche`;
+ if(n===4)return V===B?`${s}: 6 tot 9 punten met vier ${NAME[VAN[V]]}`:s==='1SA'?'1SA: 6 tot 9 punten':V===soort(seq[0])?`${s}: liever je eerste kleur, belooft niets extra`:`${s}: een lange kleur en een zwakke hand`;
+ return`${s}: dit is het eindbod`};
+
+/* De oefeningen. Een vraag is een biedverloop A = [{w: wie, b: bod, why, z: wat het bod vertelt}] en i, het bod dat jij nu moet vinden. */
+const KSN={h:0,c:1,d:2,s:3},VOLG=['s','h','c','d'],EENS=['1♣','1♦','1♥','1♠'];
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+function schud(){const d=[];SUITS.forEach(s=>{for(let r=2;r<=14;r++)d.push({s,r})});for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return[d.slice(0,13),d.slice(13,26)]}
+// Biedt een heel verloop uit; H = [hand van de openaar, hand van partner]. Stopt na tot biedingen, of als er gepast is
+function biedUit(H,tot=12){const seq=[],A=[];while(seq.length<tot){const a=advies(H[seq.length%2],seq);if(!a)return null;seq.push(a.bid);A.push({b:a.bid,why:a.why,z:zegt(seq)});if(a.bid==='Pas')break}return A}
+const SPR=['geen','één','twee','drie','vier'];
+// Welke soort antwoord het is; zo komen alle soorten even vaak voorbij en is het niet steeds pas
+const type=(b,seq)=>b==='Pas'?'pas':waarde(b)>=waarde('3SA')?'manche':soort(b)==='SA'?'sa':seq.some(x=>soort(x)===soort(b))?'zelfde':'nieuw';
+const wat=b=>b==='Pas'?'past':`biedt ${b}`;
 const DRILLS={
-  open:{t:'Openen',bids:['Pas','1♣','1♦','1♥','1♠','1SA','2♣','2♥','2♠','2SA'],targets:['Pas','1♣','1♦','1♥','1♠','1SA','1SA','2♣','2♥','2♠','2SA','1♥','1♠'],
-    make(){return{auction:[['Jij',null]],prompt:'Jij bent als eerste aan de beurt. Wat open je?',eng:h=>opening(h)}}},
-  resp:{t:'Antwoord op 1SA',bids:['Pas','2♣','2♦','2♥','2SA','3SA'],targets:['Pas','2♣','2♦','2♥','2SA','3SA','2♣'],
-    make(){return{auction:[['Partner','1SA'],['Rechts','Pas'],['Jij',null]],prompt:'Partner opent 1SA (15 tot 17, evenwichtig). Wat bied jij?',eng:h=>respond1NT(h)}}},
-  reb:{t:'Na je eigen 1SA',bids:['2♦','2♥','2♠','2SA'],targets:['2♦','2♥','2♠'],
-    make(){const pb=['2♣','2♣','2♦','2♥'][Math.floor(Math.random()*4)];return{auction:[['Jij','1SA'],['Links','Pas'],['Partner',pb],['Rechts','Pas'],['Jij',null]],prompt:`Jij opende 1SA en partner biedt ${pb}. Wat betekent dat, en wat bied jij?`,eng:h=>rebid1NT(h,pb)}}},
-  ace:{t:'Azen vragen',bids:['5♣','5♦','5♥','5♠'],targets:['5♣','5♦','5♥','5♠'],
-    make(){return{auction:[['Partner','4SA'],['Rechts','Pas'],['Jij',null]],prompt:'Partner biedt 4SA: Blackwood, hij vraagt hoeveel azen je hebt.',eng:h=>aces(h)}}}
+  open:{t:'Openen',bids:['Pas','1♣','1♦','1♥','1♠','1SA','2♣','2♥','2♠','2SA'],n:1,ok:()=>1,soorten:['Pas','1♣','1♦','1♥','1♠','1SA','1SA','2♣','2♥','2♠','2SA','1♥','1♠'],soort:A=>A[0].b,vraag:()=>'Jij bent als eerste aan de beurt. Wat open je?'},
+  kleur:{t:'Op 1 in een kleur',n:2,ok:A=>EENS.includes(A[0].b),soorten:['pas','zelfde','zelfde','sa','nieuw','nieuw','manche'],vraag:A=>`Partner opent ${A[0].b}. Wat antwoord je?`},
+  resp:{t:'Op 1SA',bids:['Pas','2♣','2♦','2♥','2SA','3SA'],n:2,ok:A=>A[0].b==='1SA',soorten:['Pas','2♣','2♦','2♥','2SA','3SA','2♣'],soort:A=>A[1].b,vraag:()=>'Partner opent 1SA (15 tot 17, evenwichtig). Wat bied jij?'},
+  tweeop:{t:'Op een 2-opening',n:2,ok:A=>A[0].b[0]==='2',soorten:['2♣','2♥','2♠','2♥','2♠','2SA','2SA','2SA'],soort:A=>A[0].b,vraag:A=>`Partner opent ${A[0].b}. Wat antwoord je?`},
+  twee:{t:'Jij opende een kleur',n:3,ok:A=>EENS.includes(A[0].b)&&A[1].b!=='4SA'&&A[1].b!=='Pas',soorten:['pas','zelfde','zelfde','sa','nieuw','nieuw','manche'],vraag:A=>`Jij opende ${A[0].b} en partner ${wat(A[1].b)}. Hoe ga je verder?`},
+  reb:{t:'Jij opende 1SA',bids:['2♦','2♥','2♠','2SA'],n:3,ok:A=>A[0].b==='1SA'&&(!A[1].b||/^2[♣♦♥]$/.test(A[1].b)),soorten:['2♦','2♥','2♠'],soort:A=>A[2].b,vraag:A=>`Jij opende 1SA en partner biedt ${A[1].b}. Wat betekent dat, en wat bied jij?`},
+  derde:{t:'Partner opende',n:4,ok:A=>/^1/.test(A[0].b)&&A[1].b!=='4SA'&&A[2].b!=='Pas',soorten:['pas','zelfde','sa','nieuw','manche','manche'],vraag:A=>`Partner opende ${A[0].b}, jij bood ${A[1].b} en partner ${wat(A[2].b)}. En nu?`},
+  hele:{t:'Hele bieding'},
+  ace:{t:'Azen vragen',bids:['5♣','5♦','5♥','5♠'],los:h=>{const a=aces(h);return[{w:'Partner',b:'4SA',z:'4SA: Blackwood, vraagt hoeveel azen je hebt'},{w:'Jij',b:a.bid,why:a.why,z:`${a.bid}: ${['0 of 4 azen','1 aas','2 azen','3 azen'][['5♣','5♦','5♥','5♠'].indexOf(a.bid)]}`}]},soorten:['5♣','5♦','5♥','5♠'],vraag:()=>'Partner biedt 4SA: Blackwood. Partner vraagt hoeveel azen je hebt.'}
 };
+const GROEP=[['Openen',['open']],['Antwoord',['kleur','resp','tweeop']],['Verder bieden',['twee','derde','reb']],['Hele bieding',['hele']],['Azen vragen',['ace']]];
 let st={drill:'open',stats:{},q:null};
+const naam=(A,w0)=>A.map((a,i)=>({w:i%2?(w0==='Jij'?'Partner':'Jij'):w0,...a}));
+function heleHand(){
+  const doel=kies(['kort','lang','lang','lang','sterk','sa','twee']);let laatste=null;
+  for(let k=0;k<20000;k++){const H=schud();let o=0,voor=[];
+    if(opening(H[0]).bid==='Pas'){if(doel!=='lang'||opening(H[1]).bid==='Pas')continue;o=1;const a=opening(H[0]);voor=[{b:'Pas',why:a.why,z:zegt(['Pas'])}]}
+    const A=biedUit(o?[H[1],H[0]]:H);if(!A||A.length<3)continue;const s=A[0].b;
+    const w0=kies(['Jij','Partner']);laatste={A:naam([...voor,...A],w0),hand:H[w0==='Jij'?0:1],mv:H[w0==='Jij'?1:0]};
+    if(doel==='kort'||doel==='lang'&&/^1[^S]/.test(s)&&A.length>=5||doel==='sterk'&&A.some(x=>waarde(x.b)>=waarde('3SA'))||doel==='sa'&&s==='1SA'||doel==='twee'&&s[0]==='2')break}
+  return laatste}
 function newQ(){
-  const D=DRILLS[st.drill],tgt=D.targets[Math.floor(Math.random()*D.targets.length)];let q,h,r;
-  for(let i=0;i<30000;i++){q=D.make();h=deal();r=q.eng(h);if(r&&(r.bid===tgt||i>20000))break}
-  if(!r){q=D.make();do{h=deal();r=q.eng(h)}while(!r)}
-  st.q={auction:q.auction,prompt:q.prompt,hand:h,ans:r.bid,why:r.why,pick:null};render();
+  const D=DRILLS[st.drill];let q=null;
+  if(st.drill==='hele')q=heleHand();
+  else{const doel=kies(D.soorten);
+    for(let k=0;k<60000;k++){const H=schud();
+      if(D.los){const A=D.los(H[0]);q={A,hand:H[0]};if(A[1].b===doel)break;continue}
+      // eerst alleen de opening bekijken: dat scheelt het meeste rekenwerk
+      const o=opening(H[0]).bid;if(D.n>1&&!D.ok([{b:o},{b:''},{b:''}])||D.n===1&&o!==doel)continue;
+      const A=biedUit(H,D.n);if(!A||A.length<D.n||!D.ok(A))continue;
+      q={A:naam(A,D.n%2?'Jij':'Partner'),hand:H[(D.n-1)%2]};
+      const s=D.soort?D.soort(A):type(A[D.n-1].b,A.slice(0,-1).map(x=>x.b));if(s===doel||k>12000)break}}
+  q.i=q.A.findIndex((a,i)=>a.w==='Jij'&&(st.drill==='hele'||i===q.A.length-1));
+  st.q={v:2,...q,pick:null,goed:0,tot:0};render();
 }
-function pick(b){const q=st.q;if(!q||q.pick)return;q.pick=b;const s=st.stats[st.drill]||(st.stats[st.drill]={g:0,n:0});s.n++;if(b===q.ans)s.g++;render();$('fb').querySelector('.btn')?.focus()}
+function pick(b){const q=st.q;if(!q||q.pick||q.klaar)return;q.pick=b;const s=st.stats[st.drill]||(st.stats[st.drill]={g:0,n:0});s.n++;q.tot++;if(b===q.A[q.i].b){s.g++;q.goed++}render();toon($('fb'))}
+// Verder in dezelfde bieding: naar jouw volgende beurt, of naar het eindcontract
+function verder(){const q=st.q,j=q.A.findIndex((a,i)=>i>q.i&&a.w==='Jij');q.pick=null;if(j<0)q.klaar=1;else q.i=j;render();toon(j<0?$('fb'):$('tafelvak'))}
+function volgende(){newQ();toon($('tafelvak'))}
+// Op de telefoon staat alles onder elkaar: breng het nieuwe stuk in beeld
+function toon(el){const b=$('fb').querySelector('.btn');if((st.q.pick||st.q.klaar)&&b)b.focus({preventScroll:true});if(!env.PAD())el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 const KEY='bridge-v1';
+const kaarten=h=>VOLG.flatMap(su=>h.filter(c=>c.s===su).sort((a,b)=>b.r-a.r).map((c,i)=>({...c,eerst:!i}))).map((c,i)=>`<div class="kaart${c.eerst&&i?' nk':''}" style="--k:${i-6}" role="img" aria-label="${NAME[c.s]} ${rk(c.r)}">${kaartje(KSN[c.s],rk(c.r),!env.PAD())}</div>`).join('');
+const feiten=h=>{const I=info(h);return`<span class="fact">${pt(I.p)}</span><span class="fact">${VOLG.map(s=>`${SYM[s]} ${I.L[s]}`).join('&ensp;')}</span><span class="fact">${I.bal?'evenwichtig':'onevenwichtig'}</span>`};
+const isRooster=()=>!DRILLS[st.drill].bids;
+function box(q){
+  const D=DRILLS[st.drill],ans=q.A[q.i].b,uit=q.pick||q.klaar;
+  const knop=(b,sub,dicht)=>`<button class="bid ${b==='Pas'?'pas':''} ${q.pick?(b===ans?'right':b===q.pick?'wrong':''):''}" data-b="${b}" ${uit||dicht?'disabled':''} aria-label="${b}">${b==='Pas'?'Pas':fmt(b)}${sub?`<small>${sub}</small>`:''}</button>`;
+  if(D.bids)return D.bids.map(b=>knop(b,st.drill==='resp'&&b==='2♣'?'Stayman':st.drill==='resp'&&(b==='2♦'||b==='2♥')?'transfer':st.drill==='open'&&b==='2♣'?'sterk':'')).join('');
+  const hoog=Math.max(-1,...q.A.slice(0,q.i).map(a=>waarde(a.b))),van=hoog<0?1:Math.floor((hoog+1)/5),tot=van>4||hoog>=waarde('4SA')?6:4;let r=knop('Pas');
+  for(let n=van;n<=tot;n++)for(const s of RANG){const b=n+s;r+=knop(b,'',waarde(b)<=hoog)}return r}
+function slotzin(q){const e=[...q.A].reverse().find(a=>a.b!=='Pas'),A=info(q.hand),B=info(q.mv),s=VAN[soort(e.b)],p=A.p+B.p,w=waarde(e.b),som=s?A.L[s]+B.L[s]:0,manche=w>=waarde('3SA')&&(!s||hoogte(e.b)>=(HOOG[SYM[s]]?4:5));
+  const naamC=hoogte(e.b)===6?'klein slem':manche?'een manche':'een deelscore';
+  return{b:e.b,w:e.w,t:`Samen hebben jullie ${pt(p)}${s?` en ${som} ${NAME[s]}`:''}. ${e.b} is ${naamC}: dat zijn ${hoogte(e.b)+6} slagen${s?` met ${NAME[s]} als troef`:' zonder troef'}.`}}
 function render(){
   try{env.ls.setItem(KEY,JSON.stringify(st))}catch(e){}
-  const D=DRILLS[st.drill],q=st.q,s=st.stats[st.drill]||{g:0,n:0};
-  $('tabs').innerHTML=Object.entries(DRILLS).map(([k,d])=>`<button class="tab" role="tab" aria-selected="${k===st.drill}" data-d="${k}">${d.t}</button>`).join('');
+  const D=DRILLS[st.drill],q=st.q,s=st.stats[st.drill]||{g:0,n:0},G=GROEP.find(g=>g[1].includes(st.drill)),ans=q.A[q.i],goed=q.pick===ans.b,hele=st.drill==='hele';
+  $('tabs').innerHTML=GROEP.map(([t,l])=>`<button class="tab" role="tab" aria-selected="${l===G[1]}" data-d="${l===G[1]?st.drill:l[0]}">${t}</button>`).join('');
+  $('sub').innerHTML=G[1].length>1?G[1].map(k=>`<button class="stab" aria-pressed="${k===st.drill}" data-d="${k}">${fmt(DRILLS[k].t)}</button>`).join(''):'';$('sub').hidden=G[1].length<2;
   $('score').innerHTML=`<b>${s.g}/${s.n}</b>goed in deze oefening`;
-  const seats=['Links','Partner','Rechts','Jij'];
-  let cells=seats.map(x=>`<div class="h">${x}</div>`).join(''),seq=[];
-  const start=seats.indexOf(q.auction[0][0]);for(let i=0;i<start;i++)seq.push('');
-  q.auction.forEach(([who,b])=>seq.push(b===null?(q.pick?q.ans:'?'):b));
-  cells+=seq.map((b,i)=>`<div class="${b==='?'||(i===seq.length-1)?'q':''}">${b?fmt(b):''}</div>`).join('');
-  $('auction').innerHTML=cells;
-  $('prompt').innerHTML=fmt(q.prompt);
-  $('hand').innerHTML=SUITS.map(su=>{const cs=q.hand.filter(c=>c.s===su).sort((a,b)=>b.r-a.r);return `<div class="row"><span class="sym ${CLS[su]}">${SYM[su]}</span><span class="cards">${cs.length?cs.map(c=>rk(c.r)).join(' '):'–'}</span><span class="cnt">${cs.length}</span></div>`}).join('');
-  const I=info(q.hand);
-  $('facts').innerHTML=q.pick?`<span class="fact">${I.p} punten</span><span class="fact">verdeling ${I.shape}</span><span class="fact">${I.bal?'evenwichtig':'onevenwichtig'}</span>${st.drill==='ace'?`<span class="fact">${I.a} ${I.a===1?'aas':'azen'}</span>`:''}`:'<span class="fact">Tel eerst zelf: aas 4, heer 3, vrouw 2, boer 1</span>';
-  $('bids').innerHTML=D.bids.map(b=>{const sub=b==='Pas'?'':st.drill==='resp'&&b==='2♣'?'Stayman':st.drill==='resp'&&(b==='2♦'||b==='2♥')?'transfer':st.drill==='open'&&b==='2♣'?'sterk':'';
-    const cls=q.pick?(b===q.ans?'right':b===q.pick?'wrong':''):'';
-    return `<button class="bid ${b==='Pas'?'pas':''} ${cls}" data-b="${b}" ${q.pick?'disabled':''} aria-label="${b}">${b==='Pas'?'Pas':fmt(b)}${sub?`<small>${sub}</small>`:''}</button>`}).join('');
-  $('fb').innerHTML=q.pick?`<p class="verdict ${q.pick===q.ans?'ok':'no'}">${q.pick===q.ans?'Goed!':'Niet helemaal: het is '+fmt(q.ans)}</p><p>${fmt(q.why)}</p>${q.pick!==q.ans?`<p class="rule">Jij koos ${fmt(q.pick)}. Lees de afspraak hieronder nog eens na als het niet klikt.</p>`:''}<div class="btns"><button class="btn" data-act="next">Volgende hand</button></div>`
-    :`<h3>Jouw beurt</h3><p style="color:var(--mut);margin:0 0 12px">Kies een bod in de biedbox. Weet je niet meer wat een bod betekent, kijk dan onderaan.</p><div class="btns"><button class="btn ghost" data-act="next">Andere hand</button></div>`;
+  // De bieding: de tegenstanders passen steeds
+  const seats=['Links','Partner','Rechts','Jij'],nu=q.klaar?q.A.length:q.i+1,seq=[];for(let i=0;i<seats.indexOf(q.A[0].w);i++)seq.push('');
+  q.A.slice(0,nu).forEach((a,i)=>{if(i)seq.push('Pas');seq.push(i===q.i&&!q.klaar&&!q.pick?'?':a.b)});
+  if(q.klaar){const e=q.A[q.A.length-1];if(e.b!=='Pas')seq.push('Pas','Pas');seq.push('Pas')}
+  $('auction').innerHTML=seats.map(x=>`<div class="h">${x}</div>`).join('')+seq.map((b,i)=>`<div class="${b==='Pas'?'p ':''}${!q.klaar&&i===seq.length-1?'q':''}">${b?fmt(b):''}</div>`).join('');
+  const e=q.klaar?slotzin(q):null;
+  $('prompt').innerHTML=fmt(e?`Het contract is ${e.b}. Dit zijn jullie kaarten.`:!hele?D.vraag(q.A):!q.i?'Jij bent als eerste aan de beurt. Wat bied je?':(a=>a.b==='Pas'?'Partner past. Wat bied jij?':`Partner ${q.i>1?wat(a.b):a.b==='Pas'?'past':'opent '+a.b}. Wat bied jij?`)(q.A[q.i-1]));
+  $('hand').innerHTML=kaarten(q.hand);
+  $('mv').innerHTML=q.klaar?`<p class="kop">Partner</p><div class="hand">${kaarten(q.mv)}</div><div class="facts">${feiten(q.mv)}</div><p class="kop">Jij</p>`:'';
+  $('facts').innerHTML=q.pick||q.klaar?feiten(q.hand)+(st.drill==='ace'?`<span class="fact">${info(q.hand).a} ${info(q.hand).a===1?'aas':'azen'}</span>`:''):'<span class="fact">Tel eerst zelf: aas 4, heer 3, vrouw 2, boer 1</span>';
+  $('bids').className='bids'+(isRooster()?' rooster':'');$('bids').innerHTML=box(q);$('boxvak').hidden=!!q.klaar;
+  $('toets').textContent=isRooster()?'Toetsen: eerst het cijfer, dan K, R, H, S of Z (zonder troef). P is pas, Enter gaat verder.':'Toetsen: de cijfers in de hoek kiezen een bod, Enter geeft een nieuwe hand.';
+  $('zijkant').classList.toggle('na',!!q.pick);$('tafelvak').classList.toggle('klaar',!!q.klaar);
+  const eerder=q.A.slice(0,q.i).filter(a=>a.w==='Partner'&&a.z),alt=q.pick&&!goed?zegt([...q.A.slice(q.A[0].b==='Pas'?1:0,q.i).map(a=>a.b),q.pick]):'';
+  const uitleg=alt&&q.pick!=='Pas'&&!/eindbod$/.test(alt)&&st.drill!=='ace'?`<p class="rule">Jij koos ${fmt(q.pick)}. Dat had partner zo begrepen: ${fmt(alt.replace(/^[^:]*: /,''))}.</p>`:q.pick&&!goed?`<p class="rule">Jij koos ${fmt(q.pick)}.</p>`:'';
+  const lijst=()=>`<ol class="verloop">${q.A.map(a=>`<li><b>${a.w}</b><span>${fmt(a.z)}</span></li>`).join('')}</ol>`;
+  $('fb').innerHTML=q.klaar?`<p class="verdict ${q.goed===q.tot?'ok':''}">${q.goed} van ${q.tot} goed</p><p>${fmt(e.t)}</p>${lijst()}<div class="btns"><button class="btn" data-act="next">Volgende hand</button></div>`
+    :q.pick?`<p class="verdict ${goed?'ok':'no'}">${goed?'Goed!':'Niet helemaal: het is '+fmt(ans.b)}</p><p>${fmt(ans.why)}</p>${uitleg}<div class="btns"><button class="btn" data-act="${hele?'verder':'next'}">${hele?'Verder':'Volgende hand'}</button></div>`
+    :`<h3>Jouw beurt</h3><p class="zacht">${hele&&q.i<2?'Je biedt samen met partner tot het eindcontract. ':''}Kies een bod in de biedbox. Weet je niet meer wat een bod betekent, kijk dan onderaan.</p>${eerder.length?`<details><summary>Wat vertelde partner?</summary>${eerder.map(a=>`<p>${fmt(a.z)}</p>`).join('')}</details>`:''}<div class="btns"><button class="btn ghost" data-act="next">Andere hand</button></div>`;
 }
 const toets=(e,m)=>{if(e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')||/INPUT|SELECT/.test(e.target.tagName))return null;const k=e.key.toLowerCase();if(m[k]){const b=[...document.querySelectorAll(m[k])].find(x=>x.offsetParent&&!x.disabled);if(b){e.preventDefault();b.click();return null}}return k};
-const tl=a=>`<div class="ts">${a.map(([k,n])=>`<kbd>${k}</kbd><span>${n}</span>`).join('')}</div>`;
-env.on(document,'keydown',e=>{const k=toets(e,{enter:'[data-act=next]'});if(k&&/^[0-9]$/.test(k)){const b=document.querySelectorAll('.bid')[k==='0'?9:k-1];if(b&&!b.disabled)b.click()}});
+let cijfer='';
+env.on(document,'keydown',e=>{if(e.key==='Enter'&&/BUTTON|SUMMARY/.test(e.target.tagName))return;const k=toets(e,{enter:'[data-act=verder],[data-act=next]'});if(!k)return;
+  if(isRooster()){if(/^[1-7]$/.test(k)){cijfer=k;return}const b=k==='p'?'Pas':cijfer&&{k:'♣',r:'♦',h:'♥',s:'♠',z:'SA'}[k]?cijfer+{k:'♣',r:'♦',h:'♥',s:'♠',z:'SA'}[k]:'';cijfer='';if(b){const x=[...document.querySelectorAll('.bid')].find(x=>x.dataset.b===b);if(x&&!x.disabled)x.click()}return}
+  if(/^[0-9]$/.test(k)){const b=document.querySelectorAll('.bid')[k==='0'?9:k-1];if(b&&!b.disabled)b.click()}});
 env.on(document,'click',e=>{const t=e.target.closest('[data-d],[data-b],[data-act]');if(!t||t.disabled)return;
-  if(t.dataset.d){st.drill=t.dataset.d;newQ()}else if(t.dataset.b)pick(t.dataset.b);else if(t.dataset.act==='next')newQ()});
+  if(t.dataset.d){if(t.dataset.d!==st.drill){st.drill=t.dataset.d;newQ()}}else if(t.dataset.b)pick(t.dataset.b);else if(t.dataset.act==='next')volgende();else if(t.dataset.act==='verder')verder()});
+env.on(window,'indeling',()=>render());
 env.claude?.hot?.snapshot?.(()=>st);
-const startApp=d=>{if(!(d&&d.q))try{d=JSON.parse(env.ls.getItem(KEY))}catch(e){}if(d&&d.q&&DRILLS[d.drill]){st=d;render()}else newQ()};
+// Een vraag uit een oudere versie past niet meer; de stand blijft staan
+const startApp=d=>{if(!(d&&d.q))try{d=JSON.parse(env.ls.getItem(KEY))}catch(e){}if(d&&d.stats&&DRILLS[d.drill]){st=d;if(d.q&&d.q.v===2)return render()}newQ()};
 env.claude?.hot?.ready?env.claude.hot.ready(startApp):startApp(env.claude?.hot?.data??{});
 }
 
