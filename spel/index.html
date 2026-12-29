@@ -1174,16 +1174,19 @@ fieldset{border:0;margin:12px 0 0;padding:0}legend{font-weight:800;padding:0;mar
 .voet{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .klav{--s:min(calc((100cqw - 28px - 24px)/9),44px);display:grid;grid-template-columns:repeat(9,var(--s));gap:9px 3px;margin:8px 0}.klav button{padding:0;min-height:0;background:none;border-radius:6px}.klav button:disabled{opacity:.25}
 .hand{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;--s:27px;align-items:flex-start}.hand button{background:#34454a;padding:6px 7px 8px;min-height:0;border-radius:9px;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.2;gap:7px}
-#uit,#pun,#spk2{min-width:0;--s:30px}
+#uit,#pun{min-width:0;--s:30px}
 .pad #app{padding:14px 26px 40px;font-size:18px}.pad .kop h1{font-size:44px}.pad .keuze button{font-size:20px;min-height:56px}.pad .tabs button{font-size:19px;min-height:54px}.pad h2{font-size:32px}.pad h3{font-size:20px}.pad .voor{font-size:21px}.pad .stand b{font-size:38px}.pad .stand input{font-size:19px}.pad .his{font-size:17px}
 .tabs{align-items:center}.tabs[hidden],.keuze[hidden]{display:none}.tabs.met{grid-template-columns:1fr 1fr auto}.tabs button.los,.kop button.los{background:#34454a;color:var(--krijt);border:0;border-radius:10px;margin:0}.tabs button.los{margin:0 0 6px 8px}.kop button.los{margin-left:auto}
 .start{display:grid;gap:14px;margin-top:18px}.start button{display:grid;gap:2px;text-align:left;padding:20px 22px;border-radius:16px;background:#2b3a3e;border:2px solid var(--lijn);font-weight:400}.start b{font:700 28px/1.2 "Oleo Script",Georgia,serif;color:var(--acc)}
 .mis{border:2px solid var(--acc)}.mis .toch{background:none;box-shadow:inset 0 0 0 2px var(--lijn)}
 .pk>div+div>h2:first-child{margin-top:22px}.smal{max-width:900px;margin-inline:auto}
-.spk{color:var(--krijt);background:var(--bord);border:0;padding:0;width:100%;max-width:100%;max-height:88%;margin:auto 0 0;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;--s:30px;animation:spk .25s ease-out}.spk::backdrop{background:#000a}.spk>div{padding:4px 16px 28px}.spk>header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#2b3a3e;font-weight:800;font-size:18px}.spk .st1{scroll-margin-top:74px}@keyframes spk{from{transform:translateY(40px);opacity:0}}
-.pad .spk{width:560px;max-width:94%;height:100%;max-height:100%;margin:0 0 0 auto;border-radius:18px 0 0 18px;animation-name:spz}@keyframes spz{from{transform:translateX(60px);opacity:0}}
+.rgl{--krijt:#1a1c26;--dof:#4d5c61;--lijn:#d5dfdc;--acc:var(--kl);--mut:#4d5c61;border:0;padding:0;background:#fff;color:var(--krijt);width:min(100%,620px);max-width:100%;max-height:88%;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain;color-scheme:light}.rgl::backdrop{background:#0009}.pad .rgl{margin:auto;border-radius:22px;width:680px;font-size:17px}
+.rgl .top{position:sticky;top:0;z-index:5;background:var(--kl);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 6px 18px}.rgl .top h2{margin:0;font:700 24px/1.15 "Oleo Script",Georgia,serif;color:#fff}.rgl .top button{background:#fff;color:var(--kl);flex:none}
+.rgl>div+div{padding:6px 18px 28px;--s:min(calc((min(100cqw,620px) - 58px)/9),42px)}.rgl .cb,.rgl .tl{--s:30px}.rgl h2{font:700 18px/1.35 "Nunito Sans",system-ui,sans-serif;color:inherit;margin:18px 0 4px;scroll-margin-top:66px}.rgl h3{font-size:16px;margin:14px 0 4px}.rgl p{margin:4px 0}.rgl ul,.rgl ol{margin:4px 0}.rgl .voor{font-size:inherit;border-color:#7d9092}
+.rgl .tabs,.pad .rgl .tabs{grid-template-columns:1fr 1fr;margin:4px 0 12px}.rgl .tabs button,.pad .rgl .tabs button{font-size:17px;min-height:46px}
+.rgl .ptn td,.rgl .ptn th{padding:6px 4px;border-bottom:1px solid var(--lijn)}.rgl .pt div{background:#eef3f1!important}.rgl .krij i{box-shadow:0 0 0 1px #0003,0 2px 0 #0003}.rgl .ganaar{background:#eef3f1;border-color:#7d9092}
 @container spel (min-width:700px){.start{grid-template-columns:1fr 1fr}}
-@container spel (min-width:1000px){.pad .twee.naast,.pad .pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}.pad .pk{grid-template-rows:auto 1fr}.pad .pk>.inv{grid-column:2;grid-row:1/3}.pad .pk>.inv>h2:first-child{margin-top:4px}.pad .klav{--s:44px}}
+@container spel (min-width:1000px){.pad .pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}.pad .pk{grid-template-rows:auto 1fr}.pad .pk>.inv{grid-column:2;grid-row:1/3}.pad .pk>.inv>h2:first-child{margin-top:4px}.pad .klav{--s:44px}}
 .ms{display:flex;flex-wrap:wrap;gap:3px 5px;justify-content:center}
 .m{display:flex;gap:1px}.sd .m.q{--s:calc(var(--sz)*.74)}
 .t{width:var(--s);height:calc(var(--s)*1.34);background:linear-gradient(155deg,#fffdf3,#f3e8c9);border-radius:calc(var(--s)*.13);box-shadow:inset 0 0 0 .5px #cdbb8c,0 1px 0 #dccb9d,0 calc(var(--s)*.13) 0 #1c7a55,0 calc(var(--s)*.18) 3px #0006;color:var(--blk);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex:none;font-weight:800;vertical-align:middle}
@@ -1199,7 +1202,7 @@ fieldset{border:0;margin:12px 0 0;padding:0}legend{font-weight:800;padding:0;mar
 .cb .m{flex-wrap:wrap;row-gap:9px}.spr{display:flex;gap:6px;margin:10px 0}.spr button{flex:1 1 auto;min-height:44px;padding:6px 7px;font-size:14px;border-radius:10px;background:var(--c0);color:#fff;font-weight:800;border:0}.st1{scroll-margin-top:74px}.vb{background:#fff1c9;border-radius:10px;padding:10px 12px;margin:12px 0;--s:24px}.vb .ms{justify-content:flex-start;gap:9px 8px;margin:6px 0 10px}.ptn{margin:8px 0;width:100%;border-collapse:collapse}.ptn th,.ptn td{font-size:16px}.ptn th,.ptn td{padding:4px 6px}.ptn td+td{font-weight:800;text-align:center}.ptn th+th{text-align:center}.totf{font-size:19px;background:#fff1c9;border-radius:10px;padding:8px 12px}.pt{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}.pt div{text-align:center;background:#eef3f1;border-radius:8px;font-size:13px;padding:4px 0}.pt b{display:block;font-size:17px}.pt .nu{background:var(--c0);color:#fff}
 .cb,.tl li{border-color:var(--lijn)!important}.ck .k,.tl small{color:var(--dof)!important}.ck em{color:var(--acc)!important}.tl{list-style:none;padding:0}.pt div{background:#34454a!important}.pt .nu{background:var(--acc)!important;color:#2b1c00}.totf{background:#34454a!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.ganaar{display:block;width:100%;min-height:48px;margin:8px 0 14px;padding:6px 12px;border:1.5px solid #6d8286;border-radius:10px;background:#34454a;color:var(--krijt);font:inherit;font-weight:800;font-size:17px}.ms.rg{justify-content:flex-start;margin:14px 0 9px}#uit h2{scroll-margin-top:10px}.krij{display:flex;gap:4px;margin:8px 0;max-width:420px}.krij i{flex:1;background:#fff;border-radius:5px;padding:2px}.krij svg{display:block;width:100%;height:auto}
+.ganaar{display:block;width:100%;min-height:48px;margin:8px 0 14px;padding:6px 12px;border:1.5px solid #6d8286;border-radius:10px;background:#34454a;color:var(--krijt);font:inherit;font-weight:800;font-size:17px}.ms.rg{justify-content:flex-start;margin:14px 0 9px}.krij{display:flex;gap:4px;margin:8px 0;max-width:420px}.krij i{flex:1;background:#fff;border-radius:5px;padding:2px}.krij svg{display:block;width:100%;height:auto}
 .kop button{flex:none;white-space:nowrap}
 .blz{width:100%;border-collapse:collapse;margin:8px 0}.blz th,.blz td{text-align:left;padding:8px 6px;border-bottom:1px solid #0002}
 .stok{display:block;width:150px;max-width:100%;height:auto}.stk small{display:block;margin-top:3px;color:var(--mut)}.stk td{vertical-align:middle}
@@ -1214,8 +1217,8 @@ fieldset{border:0;margin:12px 0 0;padding:0}legend{font-weight:800;padding:0;mar
 .dag::first-letter{text-transform:uppercase}.av{margin:0 0 22px}.av h3{margin:12px 0 2px;font-size:19px}.bld{overflow-x:auto}.bld table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.bld th{font-size:14px;padding:6px 3px;color:var(--dof);max-width:84px;overflow:hidden;text-overflow:ellipsis}.bld td{text-align:center;padding:6px 3px;border-top:1px solid #ffffff1f}.bld td b,.bld td small{display:block}.bld td small{color:var(--dof);font-size:13px}.bld .win b{color:var(--acc)}.kl{font-size:14px;color:var(--dof)}.av summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.av summary::before{content:'▸';margin-right:8px}.av details[open] summary::before{content:'▾'}.av li{margin:0 0 12px}.hdn{margin:4px 0 8px}.hdn>span:first-child{font-size:14px;color:var(--dof)}.hdn .m{display:flex;flex-wrap:wrap;gap:4px 9px;--s:22px}.zt{display:inline-flex}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<div id="app"><div class="kop"><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1 id="titel">Aan tafel</h1><button class="los" id="wissel" data-a="tab"></button></div>
-<div class="keuze" id="keuze"></div><div class="tabs" id="tabs"></div><div id="zkh"></div><div class="twee" id="twee"><div id="uit"></div><div id="spk2"></div><div id="pun"></div></div></div><dialog class="spk" id="spk" aria-label="Spiekbrief"></dialog></template>
+<div id="app"><div class="kop"><button data-kast aria-label="Terug naar de spellenkast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M9 3v9M15 12v9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><h1 id="titel">Aan tafel</h1><button class="los" id="wissel" data-a="regels" data-v="0">Spelregels</button></div>
+<div class="keuze" id="keuze"></div><div class="tabs met" id="tabs"></div><div id="uit"></div><div id="pun"></div></div><dialog class="rgl" id="rgl" aria-labelledby="rgt"></dialog></template>
 <script>
 const SPEL={};
 // Tekeningen van de stenen: gebaseerd op riichi-mahjong-tiles van FluffyStuff (publiek domein, CC0)
@@ -4401,20 +4404,25 @@ function vormK(a,b){const A=[...a.childNodes],B=[...b.childNodes];B.forEach((n,i
   if(n.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}if(o.isEqualNode(n))return;if(o.getAttribute('class')==='nld')return o.replaceWith(n);
   for(const x of [...o.attributes])if(!n.hasAttribute(x.name))o.removeAttribute(x.name);for(const x of n.attributes)if(o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value);
   if(o.nodeName==='INPUT'&&o!==document.activeElement)o.value=n.getAttribute('value')||'';vormK(o,n)});for(let i=B.length;i<A.length;i++)A[i].remove()}
-const breed=()=>env.PAD()&&env.W()>=1000;
-// drie schermen: start (kiezen), punten + avond, en uitleg + spiekbrief (naast elkaar als het past)
-let zkG='',plek=null;
+// twee schermen: start (kiezen) en punten + avond. De spelregels en de spiekbrief staan in een venster eroverheen
 // Keuzelijst met alle koppen, om in een lange tekst meteen naar het goede stuk te gaan
-const gaNaar=g=>`<select class="ganaar" data-ga2 aria-label="Ga naar een onderdeel"><option value="">Ga naar een onderdeel</option>${[...UIT[g].matchAll(/<h2>(.*?)<\/h2>/g)].map((m,i)=>`<option value="${i}">${m[1]}</option>`).join('')}</select>`;
-env.on(document,'change',e=>{const k=e.target;if(!k.matches||!k.matches('[data-ga2]')||k.value==='')return;const h=$('uit').querySelectorAll('h2')[+k.value];k.value='';k.blur();if(h)h.scrollIntoView({block:'start'})});
-function zoekT(g){if(g===zkG)return;zkG=g;$('zkh').replaceWith(Object.assign(g?zoekVeld(`Zoek in de regels van ${SPN[g][0].toLowerCase()}`,()=>[['Spelregels',UIT[g]],['Spiekbrief',SPK[g]()]],i=>{if(!breed()){T.tab=i?'spiek':'uitleg';teken();return $('uit')}return $(i?'spk2':'uit')}):document.createElement('div'),{id:'zkh'}))}
-function teken(boven){const g=T.g,tab=T.tab,start=tab==='start',tel=tab==='punten'||tab==='avond',naast=!start&&!tel&&breed();
- $('titel').textContent=start?'Aan tafel':tel?'Punten tellen':'Spelregels';$('wissel').hidden=start;$('wissel').dataset.v=tel?'uitleg':'punten';$('wissel').textContent=tel?'Spelregels':'Punten tellen';
- $('tabs').hidden=start||naast;$('tabs').className=tel?'tabs met':'tabs';$('twee').className=naast?'twee naast':'twee';$('uit').className=tab==='avond'?'smal':'';
+const gaNaar=g=>`<select class="ganaar" aria-label="Ga naar een onderdeel"><option value="">Ga naar een onderdeel</option>${[...UIT[g].matchAll(/<h2>(.*?)<\/h2>/g)].map((m,i)=>`<option value="${i}">${m[1]}</option>`).join('')}</select>`;
+// Hetzelfde venster als Regels in het spel, met de kleur van dat spel. Wat je bij Punten invulde blijft eronder staan
+const RKL={rikken:'#16264a',klaverjas:'#1f4d3f',toepen:'#1d6040',mahjong:'#c5352a',bridge:'#4a2f1c'};
+function regels(deel){const g=T.g,d=$('rgl'),n=SPN[g][0].toLowerCase();d.style.setProperty('--kl',RKL[g]);
+ d.innerHTML=`<div class="top"><h2 id="rgt">Spelregels ${n}</h2><button data-r="dicht">Sluiten</button></div><div><div class="tabs">${[['Spelregels',0],['Spiekbrief',1]].map(([t,i])=>`<button data-r="${i}">${t}</button>`).join('')}</div><div id="rgin"></div></div>`;
+ const in_=$('rgin'),zet=i=>{in_.innerHTML=i?SPK[g]():gaNaar(g)+UIT[g];d.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===i));return in_};
+ in_.before(zoekVeld(`Zoek in de regels van ${n}`,()=>[['Spelregels',UIT[g]],['Spiekbrief',SPK[g]()]],zet));zet(deel);
+ d.onclick=e=>{if(e.target===d)return d.close();const b=e.target.closest('[data-r]');if(!b)return;if(b.dataset.r==='dicht')return d.close();const x=d.querySelector('.zk input');if(x.value){x.value='';x.dispatchEvent(new Event('input'))}zet(+b.dataset.r);d.scrollTop=0};
+ d.onchange=e=>{const k=e.target;if(!k.matches('.ganaar')||k.value==='')return;const h=in_.querySelectorAll('h2')[+k.value];k.value='';k.blur();if(h)h.scrollIntoView({block:'start'})};
+ d.showModal();d.scrollTop=0}
+function teken(boven){const g=T.g,tab=T.tab,start=tab==='start';
+ $('titel').textContent=start?'Aan tafel':'Punten tellen';$('wissel').hidden=start;
+ $('tabs').hidden=start;$('uit').className=tab==='avond'?'smal':'';
  vorm($('keuze'),Object.entries(SPN).map(([k,[n,c,t]])=>`<button data-a="spel" data-v="${k}" aria-pressed="${k===g}" style="--g:${c};--gt:${t}">${n}</button>`).join(''));
- vorm($('tabs'),(tel?[['punten','Punten'],['avond','Avond']]:[['uitleg','Spelregels'],['spiek','Spiekbrief']]).map(([k,n])=>`<button data-a="tab" data-v="${k}" aria-pressed="${k===tab}">${n}</button>`).join('')+(tel?'<button class="los" data-a="spkop">Spiekbrief</button>':''));
- vorm($('uit'),start?`<div class="start"><button data-a="tab" data-v="punten"><b>Punten tellen</b>${SPN[g][0]}: namen invullen, rondes noteren en de hele avond bijhouden.</button><button data-a="tab" data-v="uitleg"><b>Spelregels</b>${SPN[g][0]}: alle regels, hoe je het uitlegt en de spiekbrief.</button></div>`:naast||tab==='uitleg'?gaNaar(g)+UIT[g]:tab==='spiek'?SPK[g]():tab==='avond'?avond():'');vorm($('spk2'),naast?SPK[g]():'');
- $('uit').hidden=tab==='punten';$('spk2').hidden=!naast;zoekT(start||tel?'':g);$('pun').hidden=tab!=='punten';if(tab==='punten')punten();
+ vorm($('tabs'),[['punten','Punten'],['avond','Avond']].map(([k,n])=>`<button data-a="tab" data-v="${k}" aria-pressed="${k===tab}">${n}</button>`).join('')+'<button class="los" data-a="regels" data-v="1">Spiekbrief</button>');
+ vorm($('uit'),start?`<div class="start"><button data-a="tab" data-v="punten"><b>Punten tellen</b>${SPN[g][0]}: namen invullen, rondes noteren en de hele avond bijhouden.</button><button data-a="regels" data-v="0"><b>Spelregels</b>${SPN[g][0]}: alle regels, hoe je het uitlegt en de spiekbrief.</button></div>`:tab==='avond'?avond():'');
+ $('uit').hidden=tab==='punten';$('pun').hidden=tab!=='punten';if(tab==='punten')punten();
  try{env.ls.setItem(KEY,JSON.stringify({T,f}))}catch(e){}
  if(boven){const s=document.querySelector('.spel');if(s)s.scrollTop=0}}
 const bewaar=()=>{try{env.ls.setItem(KEY,JSON.stringify({T,f}))}catch(e){}};
@@ -4423,11 +4431,11 @@ env.on(document,'input',e=>{if(e.target.dataset&&e.target.dataset.pt){const s=e.
 // pas opnieuw tekenen als er geen naamveld meer actief is, anders raakt het volgende veld de cursor kwijt
 env.on(document,'focusout',e=>{if(!(e.target.dataset&&e.target.dataset.n!==undefined))return;env.t(()=>{const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.n!==undefined))teken()},350)});
 env.on(document,'keydown',e=>{if(e.key!=='Enter'||!(e.target.dataset&&e.target.dataset.n!==undefined))return;const v=$(`n-${T.g}-${+e.target.dataset.n+1}`);v?v.focus():e.target.blur()});
-env.on(document,'click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k,v0=b.dataset.v,v=/^-?\d+$/.test(v0||'')?+v0:v0,S=T[T.g];if(a==='spkop'){const d=$('spk');d.innerHTML=`<header><span>Spiekbrief ${SPN[T.g][0].toLowerCase()}</span><button data-a="spkdicht">Sluiten</button></header><div>${SPK[T.g]()}</div>`;d.lastElementChild.prepend(zoekVeld('Zoek in de spiekbrief',()=>[['Spiekbrief',SPK[T.g]()]],()=>d.lastElementChild));d.showModal();d.scrollTop=0;return}if(a==='spkdicht')return $('spk').close();if(a!=='wis')wis=0;if(a!=='oudweg')owis=-1;const nog=waar;waar=0;
+env.on(document,'click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k,v0=b.dataset.v,v=/^-?\d+$/.test(v0||'')?+v0:v0,S=T[T.g];if(a==='regels')return regels(v);if(a!=='wis')wis=0;if(a!=='oudweg')owis=-1;const nog=waar;waar=0;
  if(a==='vul'&&k==='door'&&nog!==2&&f.kijk>=0&&f.kijk!==f.w&&!klopt(vh(f.kijk))&&!((vh(f.kijk).st||[]).length&&vh(f.kijk).dood))waar=2;
  else if(a==='vul'){f.kijk=v;teken();const h=$('handen');if(h)h.scrollIntoView({block:'start'});return}
  if(a==='oudweg'){if(owis===v){T.oud.splice(v,1);owis=-1}else owis=v;return teken()}
- if(a==='spel'){T.g=v;f=leeg[v]();return teken(1)}if(a==='tab'){const s=document.querySelector('.spel');if(T.tab==='punten'&&v!=='punten')plek=[T.g,s.scrollTop];T.tab=v;teken(1);if(v==='punten'&&plek&&plek[0]===T.g)s.scrollTop=plek[1];return}
+ if(a==='spel'){T.g=v;f=leeg[v]();return teken(1)}if(a==='tab'){T.tab=v;return teken(1)}
  if(a==='f'){if(k==='pm')f.p=f.p.includes(v)?f.p.filter(x=>x!==v):[...f.p,v].sort();else if(k==='p'&&T.g==='rikken'){f.p=[v];if(f.m===v)f.m=(v+1)%4}else if(/^ok/.test(k))f.ok[+k.slice(2)]=v;else if(k==='tel')S.tel=v;else if(k==='door')S.door=+v;else if(k==='kg'||k==='dood'||k==='och'){const h=vh(f.kijk);h[k]=v;deelIn(h,false)}else if(k==='fl'&&T.g==='mahjong'&&NLT()){const h=vh(f.kijk>=0?f.kijk:f.w);h.fl=h.fl.includes(v)?h.fl.filter(x=>x!==v):[...h.fl,v]}else if(k==='fl')f.fl=f.fl.includes(v)?f.fl.filter(x=>x!==v):[...f.fl,v];else if(k==='bz'){f[v]=f[v]?0:1;if(f[v])for(const z of['kong','rob','last','dir'])if(z!==v&&!(!NLT()&&z!=='dir'&&v!=='dir'))f[z]=0}else if(k==='max')S.max=v;else f[k]=v;
   if(k==='c')f.p=f.p.slice(0,1).concat(f.p.length?[]:[0]);if(T.g==='mahjong'&&(k==='w'||k==='van')){if(f.van===f.w)f.van=-1;f.dir=f.kong=f.rob=f.last=0;if(k==='w'){f.kijk=-1;f.v={}}}}
  if(a==='st'){const lo=+b.dataset.a0,hi=+b.dataset.b0,c=x=>Math.max(lo,Math.min(hi,x+v));if(/^a\d/.test(k)){const i=+k.slice(1);f.a[i]=c(f.a[i]??f.st)}else{f[k]=c(f[k]);if(k==='st')f.a={}}}
@@ -4448,7 +4456,7 @@ try{const s=JSON.parse(env.ls.getItem(KEY));if(s&&s.T){T={...T,...s.T};f=s.f;if(
 if(!f||!Object.keys(f).length)f=leeg[T.g]();if(T.g==='mahjong'&&!f.st)f=leeg.mahjong();
 // is er een spel bezig of vandaag al iets genoteerd, dan meteen naar de punten
 T.tab=Object.keys(nieuw).some(g=>T[g].h.length)||(T.oud||[]).some(o=>o.h.some(h=>h.t>Date.now()-648e5))?'punten':'start';
-env.on(document,'click',e=>{if(e.target===$('spk'))$('spk').close()});teken();window.__t=()=>({T,f,tot});
+teken();window.__t=()=>({T,f,tot});
 }
 
 };
