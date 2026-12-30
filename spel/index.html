@@ -1213,7 +1213,7 @@ fieldset{border:0;margin:12px 0 0;padding:0}legend{font-weight:800;padding:0;mar
 .rekw{position:sticky;top:0;z-index:4;background:#202b2e;padding:8px 0 6px;margin:4px -4px 6px;padding-left:4px}.rekw .rek{margin:0 0 4px}.rekw small{color:var(--dof);font-size:14px}
 .rek i{aspect-ratio:3/4;border-radius:3px;background:#0002;box-shadow:inset 0 0 0 1px #0002;margin-bottom:3px}.rek button{padding:0;border:0;background:none;min-width:0;min-height:0;display:block}.rek button svg{width:100%;height:auto;display:block}
 .klav button{position:relative}.nx{position:absolute;right:-3px;top:-5px;min-width:21px;height:21px;line-height:21px;border-radius:11px;background:#ffcf5c;color:#23200f;font-size:14px;text-align:center;z-index:2}
-.zet{display:flex;flex-wrap:wrap;gap:8px}.zet>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:48px;padding:9px 11px;border:0;border-radius:10px;background:#314246;color:inherit;font:inherit;font-size:15px;text-align:left}.zet>div{background:#0000;box-shadow:inset 0 0 0 1px #ffffff26}.zet [aria-pressed=true]{background:#ffcf5c;color:#23200f}
+.zet{display:flex;flex-wrap:wrap;gap:8px}.zet>*{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:48px;padding:9px 11px;border:0;border-radius:10px;background:#314246;color:inherit;font:inherit;font-size:15px;text-align:left}.zet>div{background:#0000;box-shadow:inset 0 0 0 1px #ffffff26}.zet.indl{flex-direction:column}.indl .sr{display:flex;flex-wrap:wrap;gap:4px 9px}.zet [aria-pressed=true]{background:#ffcf5c;color:#23200f}
 .dag::first-letter{text-transform:uppercase}.av{margin:0 0 22px}.av h3{margin:12px 0 2px;font-size:19px}.bld{overflow-x:auto}.bld table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.bld th{font-size:14px;padding:6px 3px;color:var(--dof);max-width:84px;overflow:hidden;text-overflow:ellipsis}.bld td{text-align:center;padding:6px 3px;border-top:1px solid #ffffff1f}.bld td b,.bld td small{display:block}.bld td small{color:var(--dof);font-size:13px}.bld .win b{color:var(--acc)}.kl{font-size:14px;color:var(--dof)}.av summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.av summary::before{content:'▸';margin-right:8px}.av details[open] summary::before{content:'▾'}.av li{margin:0 0 12px}.hdn{margin:4px 0 8px}.hdn>span:first-child{font-size:14px;color:var(--dof)}.hdn .m{display:flex;flex-wrap:wrap;gap:4px 9px;--s:22px}.zt{display:inline-flex}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
@@ -4256,13 +4256,16 @@ function ontleed(st){const c=Array(34).fill(0),uit=[],gez={},K=st.length-14;for(
   const doe=(z,dk,dp)=>{for(const x of STN(z))c[x]--;S.push(z);zoek(i,S,k+dk,paar+dp);S.pop();for(const x of STN(z))c[x]++};
   if(c[i]===4&&k<K)doe({k:'kong',x:i},1,0);if(c[i]>2)doe({k:'pung',x:i},0,0);if(c[i]>1&&!paar)doe({k:'paar',x:i},0,1);if(i<27&&i%9<7&&c[i+1]&&c[i+2])doe({k:'chow',x:i},0,0)};
  zoek(0,[],0,0);const w=S=>S.filter(z=>z.k==='pung'||z.k==='kong').length;return uit.sort((a,b)=>w(b)-w(a))}
-// winnaar: hele hand indelen. Anderen: alleen wat dubbel is telt
+// winnaar: hele hand indelen. Anderen: alleen wat dubbel is telt. Dezelfde stenen kunnen vaak op meer manieren setjes zijn (222 333 444 is ook drie keer 234),
+// dus bij de winnaar kiest de speler de indeling (ix), en bij de anderen tikt hij aan welke chows op tafel lagen (chow.. in op). Die gaan er eerst af
 function deelIn(h,W){h.st=(h.st||[]).sort((a,b)=>a-b);const op=(h.op||[]).slice();let D;
  if(W){const A=ontleed(h.st);h.nd=A.length;h.ix=A.length?(h.ix||0)%A.length:0;D=A[h.ix]||[]}
- else{const c={};for(const x of h.st)c[x]=(c[x]||0)+1;D=Object.keys(c).filter(x=>c[x]>1).map(x=>({k:[,,'paar','pung','kong'][c[x]],x:+x}));
+ else{const c={},C=[];for(const x of h.st)c[x]=(c[x]||0)+1;
+  for(let i=op.length;i--;)if(op[i].startsWith('chow')){const z={k:'chow',x:+op.splice(i,1)[0].slice(4)};if(STN(z).every(x=>c[x]>0)){for(const x of STN(z))c[x]--;C.push(z)}}
+  D=Object.keys(c).filter(x=>c[x]>1).map(x=>({k:[,,'paar','pung','kong'][c[x]],x:+x}));
   // vier dezelfde is alleen een kong als er een extra steen voor gepakt is; anders een pung met een losse steen
-  let m=h.st.length-13;if(!h.kg&&m>=0)for(const z of D)if(z.k==='kong'&&--m<0)z.k='pung'}
- h.dec=D.map(z=>{const i=z.k==='paar'?-1:W?op.indexOf(sl(z)):op.findIndex(o=>o.slice(4)===''+z.x);if(i>=0)op.splice(i,1);return{...z,o:i>=0?1:0}});h.op=h.dec.filter(z=>z.o).map(sl);
+  let m=h.st.length-13;if(!h.kg&&m>=0)for(const z of D)if(z.k==='kong'&&--m<0)z.k='pung';D.push(...C.sort((a,b)=>a.x-b.x))}
+ h.dec=D.map(z=>{if(!W&&z.k==='chow')return{...z,o:1};const i=z.k==='paar'?-1:W?op.indexOf(sl(z)):op.findIndex(o=>o.slice(4)===''+z.x);if(i>=0)op.splice(i,1);return{...z,o:i>=0?1:0}});h.op=h.dec.filter(z=>z.o).map(sl);
  if(!W){h.sets=h.dec;return}
  const rest=h.st.slice();h.sets=h.dec.filter(z=>z.o||z.k==='kong');for(const z of h.sets)for(const x of STN(z))rest.splice(rest.indexOf(x),1);h.sets=[...h.sets,...rest.map(x=>({k:'los',x,o:0}))]}
 // de handen bewaren voor het overzicht: [speler, setjes, waarde]
@@ -4284,6 +4287,11 @@ function kompas(S){const{dealer,round}=wind(),w=f.w,klaar=round>3,mv=S.door||(w>
  <circle cx="160" cy="160" r="37" fill="#1b282b" stroke="#caa24a" stroke-width="2"/><text x="160" y="153" text-anchor="middle" font-size="13" fill="#c9d3d0">ronde</text><text x="160" y="174" text-anchor="middle" font-size="19" font-weight="800" fill="#ffcf5c">${W}</text>
  ${[0,1,2,3].map(pl).join('')}</svg>
  <p><b>${esc(S.n[dealer])} is Oost.</b> ${klaar?'De vier windrondes zijn gespeeld.':mv?`Na dit potje gaat Oost naar <b>${esc(S.n[nx])}</b>${vol?(round===3?', en is het spel klaar.':`, en begint de ronde van ${WN[round+1]}.`):'.'}`:w<0?`Niemand wint, dus ${esc(S.n[dealer])} blijft Oost.`:(f.st||[]).length?`${esc(S.n[dealer])} wint, en blijft dus Oost.`:`Wint ${esc(S.n[dealer])} of wint niemand, dan blijft dat zo. Wint een ander, dan gaat Oost naar ${esc(S.n[nx])}.`}</p></div>`}
+// de chows die een verliezer op tafel kan hebben gehad: wat al is aangetikt (o), en wat met de andere stenen nog kan
+const chowsVan=h=>{const c=Array(34).fill(0),D=h.dec||[],C=D.filter(z=>z.k==='chow');for(const x of h.st||[])c[x]++;for(const z of D)if(z.o||z.k==='kong')for(const x of STN(z))c[x]--;
+ for(let x=0;x<27;x++)if(x%9<7&&c[x]>0&&c[x+1]>0&&c[x+2]>0)C.push({k:'chow',x,o:0});return C.sort((a,b)=>a.x-b.x||b.o-a.o)};
+const buitenChow=h=>{const r=(h.st||[]).slice();for(const z of h.dec||[])if(z.k==='chow')for(const x of STN(z))r.splice(r.indexOf(x),1);return r};
+const setTel=S=>['pung','kong','chow'].map(k=>[k,S.filter(z=>z.k===k).length]).filter(a=>a[1]).map(([k,n])=>`${n} ${k}${n>1?'s':''}`).join(', ');
 const SNM={chow:'Chow',pung:'Pung',kong:'Kong',paar:'Paar'};
 function plank(S,q,W,R){const h=vh(q),st=h.st||[],tel=Array(34).fill(0),need=W?14:nodig(h),N=Math.max(14,need,st.length);
  for(const u of[f,...Object.entries(f.v||{}).filter(([i])=>+i!==f.w).map(e=>e[1])])for(const x of u.st||[])tel[x]++;
@@ -4293,10 +4301,12 @@ function plank(S,q,W,R){const h=vh(q),st=h.st||[],tel=Array(34).fill(0),need=W?1
   <div class="klav">${Array.from({length:34},(_,x)=>{const n=st.filter(y=>y===x).length;return`<button data-a="steen" data-v="${x}" aria-label="${name(x)}${n?', '+n+' keer gekozen':''}" ${!vol&&tel[x]<4?'':'disabled'} ${x===31?'style="grid-column:6"':''}>${groot(x)}${n?`<b class="nx">${n}</b>`:''}</button>`}).join('')}</div>
   ${st.length?'<div class="voet" style="margin-top:8px"><button data-a="leegpl">Plankje leegmaken</button></div>':''}`);
  if(W&&!R.r&&!R.laatste)o+=`<div class="op"><p>${st.length<14?`<b>Nog ${14-st.length} ${st.length===13?'steen':'stenen'}.</b> Had hij een kong, tik dan alle vier de stenen aan.`:'<b>Dit is nog geen mahjong.</b> Had hij een kong, tik dan ook de vierde steen aan. Kijk anders of alle stenen kloppen.'}</p></div>`;
- if(!W&&st.length>12&&st.length-13<tel4(st))o+=vk('Vier dezelfde: lag dat als kong op tafel?',ch('kg',[[0,'Nee, gewoon in de hand'],[1,'Ja, als kong']],h.kg||0));
+ if(!W&&st.length>12&&st.length-13<tel4(buitenChow(h)))o+=vk('Vier dezelfde: lag dat als kong op tafel?',ch('kg',[[0,'Nee, gewoon in de hand'],[1,'Ja, als kong']],h.kg||0));
  if(!W&&st.length&&st.length!==need&&st.length>need-3){const v=st.length-need,a=Math.abs(v);o+=`<div class="op"><p><b>${a===1?'Eén steen':a+' stenen'} te ${v>0?'veel':'weinig'}.</b> Kijk eerst of alles goed is aangetikt. Klopt het echt niet, dan heet dat een dood spel: ${esc(S.n[q])} krijgt 0 punten voor de hand en betaalt de anderen gewoon.</p>${ch('dood',[[0,'Telt gewoon mee'],[1,'Dood spel']],h.dood||0)}</div>`}
- const D=h.dec||[],T3=D.filter(z=>z.k!=='paar');
- if(T3.length)o+=vk('Welke setjes lagen open op tafel?',`<p>Tik op een setje om het open of dicht te zetten.${W&&f.van>=0?' Laat het setje met de winnende steen dicht, dat rekent de app zelf goed.':''}</p><div class="zet">${D.map((z,i)=>z.k==='paar'?'':`<button data-a="opend" data-v="${i}" aria-pressed="${!!z.o}"><span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span><span>${SNM[z.k]}</span><b>${z.o?'Open':'Dicht'}</b></button>`).join('')}</div>${W&&h.nd>1?'<div class="voet"><button data-a="anders">Andere setjes met deze stenen</button></div>':''}`);
+ const D=h.dec||[],T3=D.filter(z=>z.k!=='paar'&&(W||z.k!=='chow')),A=W&&h.nd>1?ontleed(st):[],C=W?[]:chowsVan(h);
+ if(A.length)o+=vk('Hoe lagen de setjes?',`<p>Met deze stenen kan het op ${A.length} manieren. Kies de goede, en zet daarna hieronder aan welke setjes open lagen. Wat dicht bleef, telt de app zoals het de meeste punten geeft.</p><div class="zet indl">${A.map((S,i)=>`<button data-a="indeel" data-v="${i}" aria-pressed="${i===h.ix}"><span class="sr">${S.slice().sort((a,b)=>(a.k==='paar')-(b.k==='paar')||a.x-b.x).map(z=>`<span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span>`).join('')}</span><b>${setTel(S)}</b></button>`).join('')}</div>`);
+ if(C.length)o+=vk('Lag er een chow op tafel?',`<p>Tik alleen de chows aan die open lagen. Een chow geeft geen punten, maar zo telt de app die stenen niet als pung of paar.</p><div class="zet">${C.map(z=>`<button data-a="chowop" data-v="${z.x}" data-k="${z.o}" aria-pressed="${!!z.o}"><span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span><b>${z.o?'Lag open':'Nee'}</b></button>`).join('')}</div>`);
+ if(T3.length)o+=vk('Welke setjes lagen open op tafel?',`<p>Tik op een setje om het open of dicht te zetten.${W&&f.van>=0?' Laat het setje met de winnende steen dicht, dat rekent de app zelf goed.':''}</p><div class="zet">${D.map((z,i)=>!T3.includes(z)?'':`<button data-a="opend" data-v="${i}" aria-pressed="${!!z.o}"><span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span><span>${SNM[z.k]}</span><b>${z.o?'Open':'Dicht'}</b></button>`).join('')}</div>`);
  return o}
 // Nederlands: q = wiens hand; de winnaar staat in f zelf, de anderen in f.v
 const vh=q=>q===f.w?f:(f.v=f.v||{},f.v[q]=f.v[q]||{sets:[],st:[],fl:[],sch:''});
@@ -4305,7 +4315,7 @@ const tel4=st=>new Set(st.filter(x=>st.filter(y=>y===x).length===4)).size,nodig=
 function verN(q){const{dealer,round}=wind(),h=(f.v||{})[q]||{sets:[],fl:[]},G={dealer,round:round%4,fl:true,f:[[],[],[],[]]},vol=klopt(h);G.f[q]=h.fl;
  if(h.dood&&(h.st||[]).length&&!vol)return{tot:0,pt:0,d:0,L:[],dood:1};
  if(vol){const hs=h.st.slice(),ms=[];for(const z of h.dec)if(z.k==='kong'||z.o){for(const x of STN(z))hs.splice(hs.indexOf(x),1);ms.push({k:z.k,x:z.x,c:z.k==='kong'&&!z.o})}
-  G.h=[[],[],[],[]];G.m=[[],[],[],[]];G.h[q]=hs;G.m[q]=ms;const v=nlVer(G,q);if(!(v.lim&&h.och))return v}
+  G.h=[[],[],[],[]];G.m=[[],[],[],[]];G.h[q]=hs;G.m[q]=ms;const v=nlVer(G,q);return v}
  const S=h.sets.filter(x=>x.k==='pung'||x.k==='kong').map(x=>['pung',x.x,x.k,x.o?1:0]),L=basisN(G,q,S,h.sets.filter(x=>x.k==='paar').map(x=>x.x),vol?h.st:[]);return{...somN(L),L}}
 const winkan=()=>{const a=[];for(const q of f.sets)if(!(q.o||q.k==='kong'))(q.k==='chow'?[q.x,q.x+1,q.x+2]:[q.x]).forEach(x=>a.includes(x)||a.push(x));return a.sort((a,b)=>a-b)};
 // Welke bijzonderheden kunnen nog, gezien alles wat is ingevuld?
@@ -4359,7 +4369,6 @@ function mjForm(S,R,dealer){const w=f.w,win=ch('w',[...wie('mahjong'),[-1,'Niema
  const weg=[f,...Object.values(f.v||{})].filter(u=>u!==h).flatMap(u=>u.fl);
  o+=vk(`Bloemen en seizoenen van ${esc(S.n[q])}`,ch('fl',FL.map((l,i)=>[34+i,`${i%4+1} ${l}`]).filter(([x])=>!weg.includes(x)),h.fl));
  if(W)o+=bzVraag(R);
- else if(verN(q).lim||(h.och&&klopt(h)))o+=vk('Lag er een chow open op tafel?','<p>Dan telt de bijna complete bijzondere hand niet.</p>'+ch('och',[[0,'Nee'],[1,'Ja']],h.och||0));
  const li=l=>`<li><span>${l[2]==='s'?`<span class="m" style="--s:20px">${sm(l[3],'',1)}</span> `:''}${l[0]}</span><b>${l[4]==='d'?l[1]+'× dubbel':(l[4]==='p'?'+':'')+l[1]}</b></li>`,v=W?R.r:verN(q);
  if(v)o+=`<div class="op"><h3 style="margin-top:0">${esc(S.n[q])}: ${v.tot} punten</h3>${v.L.length?`<ul class="tl">${[...v.L].sort((a,b)=>(a[4]==='d')-(b[4]==='d')).map(li).join('')}</ul>`:'<p>Nog niets dat punten geeft.</p>'}${v.d?`<p>${dub(v.pt,Math.min(v.d,9))}${v.pt*2**v.d>LIM?`, met de limiet: ${LIM}`:''}</p>`:''}</div>`;
  if(!R.r)return o+`<div class="op"><p><b>${R.laatste?'Kies nog wat de winnende steen was.':'De hand van '+esc(S.n[w])+' is nog niet compleet.'}</b></p></div>`;
@@ -4436,12 +4445,12 @@ env.on(document,'click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabl
  else if(a==='vul'){f.kijk=v;teken();const h=$('handen');if(h)h.scrollIntoView({block:'start'});return}
  if(a==='oudweg'){if(owis===v){T.oud.splice(v,1);owis=-1}else owis=v;return teken()}
  if(a==='spel'){T.g=v;f=leeg[v]();return teken(1)}if(a==='tab'){T.tab=v;return teken(1)}
- if(a==='f'){if(k==='pm')f.p=f.p.includes(v)?f.p.filter(x=>x!==v):[...f.p,v].sort();else if(k==='p'&&T.g==='rikken'){f.p=[v];if(f.m===v)f.m=(v+1)%4}else if(/^ok/.test(k))f.ok[+k.slice(2)]=v;else if(k==='tel')S.tel=v;else if(k==='door')S.door=+v;else if(k==='kg'||k==='dood'||k==='och'){const h=vh(f.kijk);h[k]=v;deelIn(h,false)}else if(k==='fl'&&T.g==='mahjong'&&NLT()){const h=vh(f.kijk>=0?f.kijk:f.w);h.fl=h.fl.includes(v)?h.fl.filter(x=>x!==v):[...h.fl,v]}else if(k==='fl')f.fl=f.fl.includes(v)?f.fl.filter(x=>x!==v):[...f.fl,v];else if(k==='bz'){f[v]=f[v]?0:1;if(f[v])for(const z of['kong','rob','last','dir'])if(z!==v&&!(!NLT()&&z!=='dir'&&v!=='dir'))f[z]=0}else if(k==='max')S.max=v;else f[k]=v;
+ if(a==='f'){if(k==='pm')f.p=f.p.includes(v)?f.p.filter(x=>x!==v):[...f.p,v].sort();else if(k==='p'&&T.g==='rikken'){f.p=[v];if(f.m===v)f.m=(v+1)%4}else if(/^ok/.test(k))f.ok[+k.slice(2)]=v;else if(k==='tel')S.tel=v;else if(k==='door')S.door=+v;else if(k==='kg'||k==='dood'){const h=vh(f.kijk);h[k]=v;deelIn(h,false)}else if(k==='fl'&&T.g==='mahjong'&&NLT()){const h=vh(f.kijk>=0?f.kijk:f.w);h.fl=h.fl.includes(v)?h.fl.filter(x=>x!==v):[...h.fl,v]}else if(k==='fl')f.fl=f.fl.includes(v)?f.fl.filter(x=>x!==v):[...f.fl,v];else if(k==='bz'){f[v]=f[v]?0:1;if(f[v])for(const z of['kong','rob','last','dir'])if(z!==v&&!(!NLT()&&z!=='dir'&&v!=='dir'))f[z]=0}else if(k==='max')S.max=v;else f[k]=v;
   if(k==='c')f.p=f.p.slice(0,1).concat(f.p.length?[]:[0]);if(T.g==='mahjong'&&(k==='w'||k==='van')){if(f.van===f.w)f.van=-1;f.dir=f.kong=f.rob=f.last=0;if(k==='w'){f.kijk=-1;f.v={}}}}
  if(a==='st'){const lo=+b.dataset.a0,hi=+b.dataset.b0,c=x=>Math.max(lo,Math.min(hi,x+v));if(/^a\d/.test(k)){const i=+k.slice(1);f.a[i]=c(f.a[i]??f.st)}else{f[k]=c(f[k]);if(k==='st')f.a={}}}
- if(['steen','weg','leegpl','opend','anders'].includes(a)){const q=NLT()&&f.kijk>=0?f.kijk:f.w,h=vh(q);h.st=h.st||[];
-  if(a==='steen')h.st.push(v);if(a==='weg')h.st.splice(v,1);if(a==='leegpl'){h.st=[];h.op=[];h.ix=0}
-  if(a==='opend'){const z=h.dec[v];z.o=z.o?0:1;h.op=h.dec.filter(y=>y.o).map(sl)}if(a==='anders'){h.ix=(h.ix||0)+1;h.op=[]}deelIn(h,q===f.w)}
+ if(['steen','weg','leegpl','opend','indeel','chowop'].includes(a)){const q=NLT()&&f.kijk>=0?f.kijk:f.w,h=vh(q);h.st=h.st||[];
+  if(a==='steen')h.st.push(v);if(a==='weg')h.st.splice(v,1);if(a==='steen'||a==='weg')h.ix=0;if(a==='leegpl'){h.st=[];h.op=[];h.ix=0}
+  if(a==='opend'){const z=h.dec[v];z.o=z.o?0:1;h.op=h.dec.filter(y=>y.o).map(sl)}if(a==='indeel')h.ix=v;if(a==='chowop'){h.op=h.op||[];if(+k)h.op.splice(h.op.indexOf('chow'+v),1);else h.op.push('chow'+v)}deelIn(h,q===f.w)}
  if(a==='roem')f.r[+k]=v?f.r[+k]+v:0;
  if(a==='straf')S.h.push({t:Date.now(),l:'Strafpunt',d:S.n.map((_,i)=>i===v?1:0)});
  if(a==='plus')S.n.push(`Speler ${S.n.length+1}`);if(a==='min')S.n.pop();
