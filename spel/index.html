@@ -4306,7 +4306,7 @@ function plank(S,q,W,R){const h=vh(q),st=h.st||[],tel=Array(34).fill(0),need=W?1
  const D=h.dec||[],T3=D.filter(z=>z.k!=='paar'&&(W||z.k!=='chow')),A=W&&h.nd>1?ontleed(st):[],C=W?[]:chowsVan(h);
  if(A.length)o+=vk('Hoe lagen de setjes?',`<p>Met deze stenen kan het op ${A.length} manieren. Kies de goede, en zet daarna hieronder aan welke setjes open lagen. Wat dicht bleef, telt de app zoals het de meeste punten geeft.</p><div class="zet indl">${A.map((S,i)=>`<button data-a="indeel" data-v="${i}" aria-pressed="${i===h.ix}"><span class="sr">${S.slice().sort((a,b)=>(a.k==='paar')-(b.k==='paar')||a.x-b.x).map(z=>`<span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span>`).join('')}</span><b>${setTel(S)}</b></button>`).join('')}</div>`);
  if(C.length)o+=vk('Lag er een chow op tafel?',`<p>Tik alleen de chows aan die open lagen. Een chow geeft geen punten, maar zo telt de app die stenen niet als pung of paar.</p><div class="zet">${C.map(z=>`<button data-a="chowop" data-v="${z.x}" data-k="${z.o}" aria-pressed="${!!z.o}"><span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span><b>${z.o?'Lag open':'Nee'}</b></button>`).join('')}</div>`);
- if(T3.length)o+=vk('Welke setjes lagen open op tafel?',`<p>Tik op een setje om het open of dicht te zetten.${W&&f.van>=0?' Laat het setje met de winnende steen dicht, dat rekent de app zelf goed.':''}</p><div class="zet">${D.map((z,i)=>!T3.includes(z)?'':`<button data-a="opend" data-v="${i}" aria-pressed="${!!z.o}"><span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span><span>${SNM[z.k]}</span><b>${z.o?'Open':'Dicht'}</b></button>`).join('')}</div>`);
+ if(T3.length)o+=vk('Welke setjes lagen open op tafel?',`<p>Tik op een setje om het open of dicht te zetten.${W&&f.van>=0?' Het setje met de winnende steen mag open of dicht staan, dat rekent de app zelf goed.':''}</p><div class="zet">${D.map((z,i)=>!T3.includes(z)?'':`<button data-a="opend" data-v="${i}" aria-pressed="${!!z.o}"><span class="m">${STN(z).map(x=>sm(x,'',1)).join('')}</span><span>${SNM[z.k]}</span><b>${z.o?'Open':'Dicht'}</b></button>`).join('')}</div>`);
  return o}
 // Nederlands: q = wiens hand; de winnaar staat in f zelf, de anderen in f.v
 const vh=q=>q===f.w?f:(f.v=f.v||{},f.v[q]=f.v[q]||{sets:[],st:[],fl:[],sch:''});
@@ -4317,10 +4317,12 @@ function verN(q){const{dealer,round}=wind(),h=(f.v||{})[q]||{sets:[],fl:[]},G={d
  if(vol){const hs=h.st.slice(),ms=[];for(const z of h.dec)if(z.k==='kong'||z.o){for(const x of STN(z))hs.splice(hs.indexOf(x),1);ms.push({k:z.k,x:z.x,c:z.k==='kong'&&!z.o})}
   G.h=[[],[],[],[]];G.m=[[],[],[],[]];G.h[q]=hs;G.m[q]=ms;const v=nlVer(G,q);return v}
  const S=h.sets.filter(x=>x.k==='pung'||x.k==='kong').map(x=>['pung',x.x,x.k,x.o?1:0]),L=basisN(G,q,S,h.sets.filter(x=>x.k==='paar').map(x=>x.x),vol?h.st:[]);return{...somN(L),L}}
-const winkan=()=>{const a=[];for(const q of f.sets)if(!(q.o||q.k==='kong'))(q.k==='chow'?[q.x,q.x+1,q.x+2]:[q.x]).forEach(x=>a.includes(x)||a.push(x));return a.sort((a,b)=>a-b)};
+// Het setje met de winnende steen ligt na afloop vaak open op tafel. Kies je een steen die alleen in een open setje zit, dan telt dat setje als het laatste: tot het einde dicht
+const zetW=()=>{const x=f.ls,S=f.sets,dicht=z=>!z.o&&z.k!=='kong';if((f.van<0&&!NLT())||S.some(z=>dicht(z)&&STN(z).includes(x)))return S;const i=S.findIndex(z=>z.o&&z.k!=='kong'&&STN(z).includes(x));return i<0?S:S.map((z,j)=>j===i?{...z,o:0}:z)};
+const winkan=()=>[...new Set(f.sets.filter(z=>z.k!=='kong').flatMap(STN))].sort((a,b)=>a-b);
 // Welke bijzonderheden kunnen nog, gezien alles wat is ingevuld?
 const laatste=()=>{const k=winkan();return k.includes(f.ls)?f.ls:k.length===1?k[0]:-1};
-function kanBz(){const w=f.w,self=f.van<0,x=laatste(),{dealer}=wind(),n=T.mahjong.n,st=f.st||[],kong=f.sets.some(z=>z.k==='kong'),vast=kong||f.sets.some(z=>z.o),K=[];if(w<0||st.length<14)return K;
+function kanBz(){const w=f.w,self=f.van<0,x=laatste(),{dealer}=wind(),n=T.mahjong.n,st=f.st||[],kong=f.sets.some(z=>z.k==='kong'),vast=kong||zetW().some(z=>z.o),K=[];if(w<0||st.length<14)return K;
  if(self){if(kong)K.push(['kong','Gewonnen met de extra steen na een kong']);K.push(['last','Het was de laatste steen van de muur']);if(w===dealer&&!vast)K.push(['dir','Meteen mahjong met de eerste 14 stenen'])}
  else{// beroven kan alleen als de gooier drie van die steen open had: dan heeft de winnaar er precies één, en verder niemand
   const op=x>=0&&(st.filter(y=>y===x).length>1||Object.entries(f.v||{}).some(([q,h])=>+q!==w&&+q!==f.van&&(h.st||[]).includes(x)));
@@ -4335,7 +4337,7 @@ function mjN(){const G=mjG(),w=f.w,n=G.h[w].length+3*G.m[w].length;if(n!==14)ret
  if(self)r=nlOf(G,w,-1,{self:1,w:x,kong:f.kong,last:f.last});else{G.h[w].splice(G.h[w].indexOf(x),1);r=nlOf(G,w,x,{rob:f.rob,last:f.last})}
  if(!r)return{n,fout:1};const V=[0,1,2,3].map(q=>q===w?r:verN(q)),H=V.map(v=>v.tot);return{n,r,V,H,d:rekenN(H,w,G.dealer),l:`${T.mahjong.n[w]}, ${r.tot} punten`}}
 function mjG(){const{dealer,round}=wind(),w=f.w,z=()=>[[],[],[],[]],G={dealer,round:round%4,fl:true,min:0,h:z(),m:z(),f:z(),d:[[0],[0],[0],[0]],last:null};
- for(const q of f.sets){const t=q.k==='chow'?[q.x,q.x+1,q.x+2]:Array({pung:3,kong:4,paar:2,los:1}[q.k]).fill(q.x);if(q.k==='kong')G.m[w].push({k:'kong',x:q.x,c:!q.o});else if(q.o&&q.k!=='paar'&&q.k!=='los')G.m[w].push({k:q.k,x:q.x});else G.h[w].push(...t)}
+ for(const q of zetW()){const t=q.k==='chow'?[q.x,q.x+1,q.x+2]:Array({pung:3,kong:4,paar:2,los:1}[q.k]).fill(q.x);if(q.k==='kong')G.m[w].push({k:'kong',x:q.x,c:!q.o});else if(q.o&&q.k!=='paar'&&q.k!=='los')G.m[w].push({k:q.k,x:q.x});else G.h[w].push(...t)}
  G.f[w]=f.fl.slice();return G}
 function mjRes(){bzSchoon();if(f.w<0)return{n:0,d:[0,0,0,0]};if(NLT())return mjN();const G=mjG(),w=f.w,n=G.h[w].length+3*G.m[w].length;if(n!==14)return{n};const self=f.van<0;let r;
  if(f.dir)G.d=self?[[],[],[],[]]:(G.last={p:G.dealer},[[0],[],[],[]]);
@@ -4363,7 +4365,7 @@ function mjForm(S,R,dealer){const w=f.w,win=ch('w',[...wie('mahjong'),[-1,'Niema
  if(w<0)return o+lev('mahjong',{d:[0,0,0,0]});
  const q=f.kijk>=0?f.kijk:w,h=vh(q),W=q===w,mist=leegH(),rij=[0,1,2,3].filter(i=>i!==w),raar=raarH(),tl=i=>`${(vh(i).st||[]).length} in plaats van ${nodig(vh(i))}`,namen=a=>a.map(i=>esc(S.n[i])).join(' en ').replace(/ en (?=.* en )/g,', '),nxt=mist.find(i=>rij.indexOf(i)>rij.indexOf(q)),punt=i=>i===w?(R.r?R.r.tot:'…'):mist.includes(i)?'leeg':verN(i).dood?'dood spel':verN(i).tot;
  o+=vk('Van wie kwam de winnende steen?',ch('van',[[-1,'Zelf gepakt'],...wie('mahjong').filter(([i])=>i!==w)],f.van));
- o+=`<h2 id="handen">De handen</h2><p>Vul eerst de winnaar in. Daarna de anderen, want die krijgen ook punten.</p>`+ch('kijk',[w,...[0,1,2,3].filter(i=>i!==w)].map(i=>[i,`${esc(S.n[i])}: ${punt(i)}`]),q);
+ o+=`<h2 id="handen">De handen</h2><p>Vul eerst de winnaar in. Daarna de anderen, want die krijgen ook punten.</p>`+ch('kijk',[0,1,2,3].map(i=>[i,`${esc(S.n[i])}: ${punt(i)}`]),q);
  o+=plank(S,q,W,R);
  if(W&&R.n===14&&winkan().length>1)o+=vk('Wat was de winnende steen?',ch('ls',winkan().map(x=>[x,sm(x,'',1)]),f.ls));
  const weg=[f,...Object.values(f.v||{})].filter(u=>u!==h).flatMap(u=>u.fl);
@@ -4436,7 +4438,8 @@ function teken(boven){const g=T.g,tab=T.tab,start=tab==='start';
  if(boven){const s=document.querySelector('.spel');if(s)s.scrollTop=0}}
 const bewaar=()=>{try{env.ls.setItem(KEY,JSON.stringify({T,f}))}catch(e){}};
 env.on(document,'input',e=>{if(e.target.dataset&&e.target.dataset.pt){const s=e.target.value.replace(/\D/g,'').slice(0,3);if(e.target.value!==s)e.target.value=s;f.pt=s;return teken()}const i=e.target.dataset&&e.target.dataset.n;if(i===undefined)return;const S=T[T.g],was=S.n[+i],nu=e.target.value.trim()||(PAAR(T.g)?['Wij','Zij'][+i]:`Speler ${+i+1}`);S.n[+i]=nu;
- if(!PAAR(T.g))for(const g of['rikken','toepen','mahjong'])if(g!==T.g&&!T[g].h.length&&+i<T[g].n.length&&(DEF(T[g].n[+i])||T[g].n[+i]===was))T[g].n[+i]=nu;bewaar()});
+ // mahjong gaat tegen de klok in, de andere spellen met de klok mee: dezelfde plek aan tafel heeft daar dus een ander nummer
+ if(!PAAR(T.g))for(const g of['rikken','toepen','mahjong']){const j=(g==='mahjong')!==(T.g==='mahjong')&&+i<4?(4-i)%4:+i;if(g!==T.g&&!T[g].h.length&&j<T[g].n.length&&(DEF(T[g].n[j])||T[g].n[j]===was))T[g].n[j]=DEF(nu)?`Speler ${j+1}`:nu}bewaar()});
 // pas opnieuw tekenen als er geen naamveld meer actief is, anders raakt het volgende veld de cursor kwijt
 env.on(document,'focusout',e=>{if(!(e.target.dataset&&e.target.dataset.n!==undefined))return;env.t(()=>{const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.n!==undefined))teken()},350)});
 env.on(document,'keydown',e=>{if(e.key!=='Enter'||!(e.target.dataset&&e.target.dataset.n!==undefined))return;const v=$(`n-${T.g}-${+e.target.dataset.n+1}`);v?v.focus():e.target.blur()});
